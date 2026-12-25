@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bisuddha Adhikari | Portfolio</title><meta name="description" content="Portfolio of Bisuddha Adhikari: projects, certificates and contact.">
+<style>
+:root{--bg:#04202b;--text:#eefcff;--soft:#c2dde4;--card:rgba(4,30,42,.66);--line:rgba(150,230,240,.18);--accent:#55e6e6;--on:#032329;--shade:rgba(2,24,34,.52);--f:none}
+:root.light{--bg:#cdeff5;--text:#05242e;--soft:#23505c;--card:rgba(240,253,255,.78);--line:rgba(0,90,110,.2);--accent:#006d77;--on:#fff;--shade:rgba(215,246,250,.42);--f:brightness(1.55) saturate(.85)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+.bg,.shade{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-2;object-fit:cover}.bg{filter:var(--f)}.shade{background:var(--shade);z-index:-1}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--card);backdrop-filter:blur(12px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px max(20px,calc(50% - 560px))}
+nav{display:flex;gap:22px;overflow-x:auto;font-size:14px}nav a{padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}nav a.on{border-color:var(--accent)}
+@media(max-width:900px){nav{order:3;width:100%}}
+button,.btn{font:inherit;font-size:14px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;display:inline-block}
+.main,button.main{background:var(--accent);color:var(--on)}
+section{max-width:1160px;margin:auto;padding:80px 20px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1}h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}h3{font-size:1.1rem;line-height:1.4;margin-bottom:6px}
+.sub,small,p{color:var(--soft)}.sub{margin:8px 0 30px}.ac{color:var(--accent)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:space-between;text-shadow:0 1px 8px var(--bg)}.hero>div:first-child{flex:1 1 440px}
+.ring{width:min(100%,330px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 22px var(--line);margin:22px auto}.ring b{font-size:3.6rem}
+.card img{width:100%;height:220px;object-fit:contain;cursor:zoom-in;margin-bottom:12px;background:#fff;border-radius:8px}
+.line{border-left:2px solid var(--accent);padding-left:20px;display:grid;gap:18px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px;margin:4px 0 12px}
+dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:96vw;background:#fff;text-align:right}dialog img{display:block;max-width:92vw;max-height:80vh;margin-top:8px}dialog::backdrop{background:rgba(0,10,16,.88)}
+#top{position:fixed;right:16px;bottom:16px}footer{text-align:center;padding:30px}
+</style></head><body>
+<video class="bg" id="sea" src="ocean.mp4" poster="ocean.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="shade"></div>
+<header><a href="#home"><b><span class="ac">≈</span> BISUDDHA.</b></a>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div><button id="play" aria-label="Pause background">⏸</button> <button id="theme" aria-label="Switch light or dark mode">☀</button></div></header>
+
+<section id="home"><div class="hero"><div>
+<p class="ac">Bharatpur, Chitwan, Nepal · Grade 12 Student</p><h1>Bisuddha Adhikari</h1>
+<h3>Curious mind building useful digital experiences.</h3>
+<p>A <b class="ac" id="type">Student &amp; Builder</b> exploring how clean web design, interactive apps, and thoughtful ideas come together to solve real-world moments.</p>
+<div class="row"><a class="btn main" href="#projects">Explore Projects</a><a class="btn" href="#certificates">View Certificates</a><a class="btn" href="#contact">Get in Touch</a></div></div>
+<div><p>Exploring Web &amp; Tech</p><div class="ring"><b>BA</b><span>Portfolio · 2026</span></div><p style="text-align:right">Ideas → Live Projects</p></div></div>
+<div class="card grid" style="margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div><small>Education</small><br><b>Grade 12 · Nepal</b></div><div><small>Featured build</small><br><b>Hamro Parivarik Quiz 2083</b></div><div><small>Deployed apps</small><br><b>Quiz, Scoreboard &amp; Games</b></div><div><small>Achievements</small><br><b><span id="total">11</span> Certificates</b></div></div></section>
+
+<section id="about"><h2>About me.</h2><p class="sub">A student who enjoys turning everyday curiosity into meaningful digital projects.</p>
+<div class="grid"><div class="card"><h3>Bisuddha Adhikari</h3><p class="ac">Student &amp; Technology Enthusiast</p><p class="row">Based in: Bharatpur, Nepal<br>Level: Grade 12<br>Languages: Nepali &amp; English<br>Focus: Web &amp; Creativity</p></div>
+<div class="card"><p>Hello! I'm Bisuddha Adhikari, a Grade 12 student from Bharatpur, Chitwan, Nepal. I'm passionate about technology and love exploring how simple, creative ideas can evolve into useful digital experiences that people genuinely enjoy using.</p><br>
+<p>So far, I've designed and launched interactive websites including <b>Hamro Parivarik Quiz 2083</b>, a full family quiz app paired with a live 4-team organizer scoreboard, as well as browser games. Every build helps me sharpen my problem-solving mindset and learn something new.</p><br>
+<p>I'm early in my technology journey and always eager to learn faster, improve my craft, and collaborate on meaningful projects.</p></div></div>
+<div class="grid" id="values" style="margin-top:18px"></div></section>
+
+<section id="interests"><h2>Interests &amp; skills in progress.</h2><p class="sub">Core areas I'm actively exploring and developing project by project.</p><div class="grid" id="skills"></div></section>
+<section id="projects"><h2>Featured projects.</h2><p class="sub">Real web applications designed, built, and deployed online.</p><div class="grid" id="plist"></div></section>
+<section id="certificates"><h2>Certificates &amp; achievements.</h2><p class="sub">Certificates, competitions, courses, and recognition collected along my learning journey. Click any photo to see it full size.</p><div class="row" id="filters" style="margin:0 0 20px"></div><div class="grid" id="clist"></div></section>
+<section id="education"><h2>Education &amp; journey.</h2><p class="sub">Key milestones across my studies and self-driven web projects in Nepal.</p><div class="line" id="tlist"></div></section>
+
+<section id="contact"><h2>Have an idea? Let's talk.</h2><p class="sub">Questions, project collaborations, or just want to say hello? Reach out by email, WhatsApp, or the form below.</p>
+<div class="grid"><div class="card"><h3>Contact details</h3><p>bisuddha24@gmail.com</p><p>Bharatpur, Chitwan, Nepal</p>
+<div class="row"><button id="copy">Copy email</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/9779860063171">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1FdbdJqbZz/">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/bisuddha_adhikari">Instagram</a></div></div>
+<form class="card" id="form"><h3>Send a message</h3><label>Your name<input name="n" required></label><label>Your email<input name="e" type="email" required></label><label>Your message<textarea name="m" rows="4" required></textarea></label>
+<div class="row"><button class="main" value="app">Open email app</button><button value="gmail">Open in Gmail</button></div></form></div></section>
+<footer>© 2026 Bisuddha Adhikari</footer><a class="btn" id="top" href="#home" aria-label="Back to top">↑</a>
+<dialog id="zoom"><form method="dialog"><button style="color:#000">Close</button></form><img alt=""></dialog>
+<script>
+const REPO='bisuddha-adhikari/bisuddha-adhikari.github.io', MAIL='bisuddha24@gmail.com';
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const card=([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
+$('#values').innerHTML=[['Stay Curious','Asking how things work and experimenting until they click.'],['Build to Learn','Shipping small real projects instead of only watching tutorials.'],['Keep It Clear','Designing interfaces that feel welcoming, fast, and easy to use.']].map(card).join('');
+$('#skills').innerHTML=[['Web Development','Building responsive pages with HTML, CSS, and JavaScript, then deploying them live for real audiences.'],['Interactive Projects','Creating live quiz platforms, organizer scoreboards, and engaging browser games.'],['Creative Ideation','Transforming imagination into practical concepts tailored for family events, friends, and community moments.'],['Problem Solving','Breaking big ideas into manageable steps, debugging calmly, and iterating until everything flows smoothly.'],['Continuous Learning','Exploring new web tools, design systems, and workflows through steady hands-on practice.'],['Digital Creativity','Valuing clean visual hierarchy, expressive themes, and smooth user experiences across desktop and mobile.']].map(card).join('');
+
+const project=([title,text,...links])=>`<div class="card"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row">${links.filter(l=>/^https?:/.test(l)).map((l,i)=>`<a class="btn" target="_blank" rel="noopener" href="${esc(l)}">${i?'Open second link':'Open project'}</a>`).join('')}</div></div>`;
+const projects=[['Hamro Parivarik Quiz 2083','A Nepali family quiz with multiple rounds, answer reveals, Surprise and Gambling rounds, plus a live 4-team scoreboard (second link).','https://hamroquiz2083.netlify.app/','https://hamroquiz2083scoreboard.netlify.app/'],
+['Orbit Zap Force','A neon arcade space shooter: fly a ship, zap alien robots, clear missions and buy new ships.','https://orbitzapforce.netlify.app/'],
+['Zap Man','A colourful maze chase game with power orbs, coins, skins and upgrades.','https://zapman.netlify.app/'],
+['Stone Garden Snake','A snake game with three difficulty levels, coins, a skin shop and saved games.','https://coincoil.netlify.app/'],
+['Typing Speed Test','Practise typing with paragraphs built around your difficult letters, or take a timed test showing speed and accuracy.','https://upgradeyourtyping.netlify.app/']];
+$('#plist').innerHTML=projects.map(project).join('');
+const step=([when,title,text])=>`<div class="card"><small class="ac">${esc(when)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
+$('#tlist').innerHTML=[['Present · Bharatpur, Chitwan','Grade 12: Higher Secondary Education','Continuing my higher secondary studies in Nepal while actively exploring modern web technologies, UI craft, and creative problem solving.'],['2083 B.S. · Live launch','Built Hamro Parivarik Quiz & Live Scoreboard','Designed and deployed two connected web apps on Netlify: an interactive Nepali family quiz and a real-time 4-team organizer scoreboard.'],['2026 · Personal brand','Launched bisuddha.info.np','Established my personal digital portfolio to document projects, share achievements, and connect with curious minds worldwide.']].map(step).join('');
+
+const certs=[
+ "academic__Student of the Month (Grade 9 - Jestha)__Gothatar English Secondary School__2080-03-10 B.S..jpg",
+ "competitions__15th International Open Friendship Taekwondo Championships__IOFTC, Kathmandu__December 18-20, 2025.jpg",
+ "competitions__Winner - Manasalu Quiz Contest Season-III__Leo Club of Kathmandu Manasalu__August 31, 2024.jpg",
+ "activities__Certificate of Appreciation - 74th Nepal Scouts Day__Nepal Scouts__Ashar 5, 2082 B.S..jpg",
+ "activities__Certificate of Appreciation - FECA Quiz Competition Organizer__Fair Educational Competitors' Association__2081-08-22 B.S..jpg",
+ "activities__NASA Nancy Grace Roman Space Telescope Boarding Pass__NASA.jpg",
+ "courses__Assists for Illnesses and Injuries - Online Course__Church of Scientology Volunteer Ministers__December 21, 2026.jpg",
+ "courses__Basics of Organizing - Online Course__Church of Scientology Volunteer Ministers__December 21, 2026.jpg",
+ "courses__Communication - Online Course__Church of Scientology Volunteer Ministers__August 15, 2026.jpg",
+ "courses__How to Resolve Conflicts - Online Course__Church of Scientology Volunteer Ministers__December 21, 2026.jpg",
+ "courses__The Emotional Tone Scale - Online Course__Church of Scientology Volunteer Ministers__August 15, 2026.jpg"
+];
+let filter='all';
+function draw(){
+  const cats=['all',...new Set(['academic','competitions','activities','courses',...certs.map(c=>c.split('__')[0])])];
+  $('#filters').innerHTML=cats.map(k=>`<button class="${k===filter?'main':''}" data-k="${esc(k)}">${esc(k[0].toUpperCase()+k.slice(1))} (${k==='all'?certs.length:certs.filter(c=>c.startsWith(k+'__')).length})</button>`).join('');
+  $('#clist').innerHTML=certs.filter(c=>filter==='all'||c.startsWith(filter+'__')).map(f=>{
+    const [cat,title=cat,by='',date='']=f.replace(/\.\w+$/,'').split('__');
+    return `<div class="card"><img loading="lazy" tabindex="0" src="certificates/${encodeURIComponent(f)}" alt="${esc(title)}"><small class="ac">${esc(cat)}</small><h3>${esc(title)}</h3><small>${esc([by,date].filter(Boolean).join(' · '))}</small></div>`}).join('');
+  $('#total').textContent=certs.length;
+}
+draw();
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.k;draw()}};
+const zoom=e=>{if(e.target.tagName==='IMG'){const i=$('#zoom img');i.src=e.target.src;i.alt=e.target.alt;$('#zoom').showModal()}};
+$('#clist').onclick=zoom;$('#clist').onkeydown=e=>{if(e.key==='Enter')zoom(e)};
+
+// Loads files you add later to certificates/, projects/ and timeline/
+fetch(`https://api.github.com/repos/${REPO}/git/trees/HEAD?recursive=1`).then(r=>r.ok?r.json():Promise.reject()).then(async d=>{
+  const paths=d.tree.map(t=>t.path).sort();
+  paths.filter(p=>/^certificates\/[^/]+\.(jpe?g|png|webp|gif)$/i.test(p)).forEach(p=>{const f=p.slice(13);if(!certs.includes(f))certs.push(f)});
+  draw();
+  for(const p of paths.filter(p=>/^(projects|timeline)\/[^/]+\.txt$/i.test(p)&&!/example/i.test(p))){
+    const r=await fetch(p.split('/').map(encodeURIComponent).join('/'));if(!r.ok)continue;
+    const lines=(await r.text()).split('\n').map(s=>s.trim()).filter(Boolean);
+    if(lines.length<2)continue;
+    if(p.startsWith('projects')&&projects.some(x=>x[2]===lines[2]))continue;
+    if(p.startsWith('projects'))$('#plist').insertAdjacentHTML('beforeend',project(lines));
+    else $('#tlist').insertAdjacentHTML('beforeend',step(lines));
+  }
+}).catch(()=>{});
+
+const sea=$('#sea'),play=$('#play');let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motion(){paused?sea.pause():sea.play().catch(()=>{});play.textContent=paused?'▶':'⏸';play.setAttribute('aria-label',paused?'Play background':'Pause background')}
+play.onclick=()=>{paused=!paused;motion()};motion();
+const root=document.documentElement;
+function theme(light){root.classList.toggle('light',light);$('#theme').textContent=light?'☾':'☀'}
+try{theme(localStorage.theme==='light')}catch(e){}
+$('#theme').onclick=()=>{const l=!root.classList.contains('light');theme(l);try{localStorage.theme=l?'light':'dark'}catch(e){}};
+const words=['Student & Builder','Curious Learner','Technology Enthusiast'];let w=0,n=0,dir=1;
+(function type(){let wait=90;if(!paused){n+=dir;$('#type').textContent=words[w].slice(0,n);if(n>=words[w].length){dir=-1;wait=1600}else if(n<=0){dir=1;w=(w+1)%words.length}}setTimeout(type,wait)})();
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});
+document.querySelectorAll('section').forEach(s=>spy.observe(s));
+$('#copy').onclick=e=>navigator.clipboard.writeText(MAIL).then(()=>e.target.textContent='Email copied').catch(()=>e.target.textContent=MAIL);
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target.elements,q=encodeURIComponent,s=q('Portfolio message from '+f.n.value),b=q(`${f.m.value}\n\nName: ${f.n.value}\nEmail: ${f.e.value}`);
+  if(e.submitter&&e.submitter.value==='gmail')window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${s}&body=${b}`,'_blank');else location.href=`mailto:${MAIL}?subject=${s}&body=${b}`};
+</script></body></html>
