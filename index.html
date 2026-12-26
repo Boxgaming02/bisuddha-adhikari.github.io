@@ -26,10 +26,10 @@ h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1}h2{font-size:clamp(1.8rem,
 input,textarea{width:100%;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px;margin:4px 0 12px}
 dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:96vw;background:#fff;text-align:right}dialog img{display:block;max-width:92vw;max-height:80vh;margin-top:8px}dialog::backdrop{background:rgba(0,10,16,.88)}
 #top{position:fixed;right:16px;bottom:16px}footer{text-align:center;padding:30px}
-#ai-shell{position:fixed;right:8px;bottom:68px;width:64px;height:64px;display:grid;place-items:center;z-index:5;text-decoration:none}
+#ai-shell{position:fixed;right:2px;bottom:64px;width:84px;height:84px;display:grid;place-items:center;z-index:5;text-decoration:none}
 #ai-shell img,#ai-shell span{grid-area:1/1}
 #ai-shell img{width:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:shell-spin 8s linear infinite}
-#ai-shell span{position:relative;font-weight:700;font-size:18px;color:#064663}
+#ai-shell span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1;font-weight:700;font-size:18px;color:#064663}
 @keyframes shell-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#ai-shell img{animation:none}}
 </style></head><body>
