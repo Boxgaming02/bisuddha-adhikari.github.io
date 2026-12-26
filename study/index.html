@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEB Study Hub — Grade 12 &amp; 11 Study Companion</title>
+  <meta name="description" content="NEB Study Hub helps Grade 12 and 11 students in Nepal build study timetables, review flashcards, track Grade 12 syllabus chapters, and craft NEB-focused AI prompts. Works offline in your browser.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b6e8a'/%3E%3Cpath d='M10 38c6-8 14-8 22 0s16 8 22 0' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M10 24c6-8 14-8 22 0s16 8 22 0' fill='none' stroke='%237dd3e8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ocean background layer: gradient fallback + ../ocean.mp4 + readable scrim -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="ocean-fallback" id="oceanFallback"></div>
+    <video id="oceanVideo" class="ocean-video" src="../ocean.mp4" autoplay muted loop playsinline preload="metadata" tabindex="-1"></video>
+    <div class="ocean-scrim"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="topbar" aria-label="Site controls">
+      <a class="back-link" id="backLink" href="../">
+        <span aria-hidden="true">&#8592;</span>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="util-btn" id="videoToggle" aria-pressed="false" title="Pause or play ocean background">
+          <span class="util-icon" id="videoIcon" aria-hidden="true">&#10074;&#10074;</span>
+          <span id="videoLabel">Pause ocean</span>
+        </button>
+        <button type="button" class="util-btn" id="themeToggle" aria-pressed="false" title="Switch light or dark theme">
+          <span class="util-icon" id="themeIcon" aria-hidden="true">&#9790;</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>NEB Study Hub</h1>
+        <p class="hero-sub">Grade 12 &amp; 11 study companion for Nepal’s NEB syllabus &mdash; clear prompts, smart timetable, flashcards, and chapter checklist. Everything saves right in your browser.</p>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Study tools">
+        <button type="button" class="tab" id="tab-ask" role="tab" aria-selected="true" aria-controls="p-ask" data-panel="p-ask">Question Helper</button>
+        <button type="button" class="tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="p-plan" data-panel="p-plan">Study Planner</button>
+        <button type="button" class="tab" id="tab-cards" role="tab" aria-selected="false" aria-controls="p-cards" data-panel="p-cards">Flashcards</button>
+        <button type="button" class="tab" id="tab-chapters" role="tab" aria-selected="false" aria-controls="p-chapters" data-panel="p-chapters">Chapters</button>
+      </nav>
+
+      <!-- 1. Question Helper -->
+      <section id="p-ask" class="panel" role="tabpanel" aria-labelledby="tab-ask">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Build a clear NEB prompt</h2>
+              <p class="muted">Pick your grade, subject, chapter, and language, then type or speak your question. Copy the prompt into any AI app (ChatGPT, Gemini, Claude, etc.).</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="askGrade">Grade</label>
+              <select id="askGrade">
+                <option value="12" selected>Grade 12 (default)</option>
+                <option value="11">Grade 11</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="askLang">Reply language (change anytime)</label>
+              <select id="askLang">
+                <option value="en-US" selected>English</option>
+                <option value="ne-NP">नेपाली (Nepali)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="askSubject">Subject</label>
+              <select id="askSubject"></select>
+              <input id="askSubjectCustom" class="mt-8" type="text" placeholder="Type subject name (e.g. Computer Science, Account)" hidden>
+            </div>
+            <div class="field">
+              <label for="askChapter">Chapter</label>
+              <select id="askChapter"></select>
+              <input id="askChapterCustom" class="mt-8" type="text" placeholder="Optional chapter or topic name" hidden>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="askStyle">Answer style</label>
+            <select id="askStyle"></select>
+          </div>
+
+          <div class="field">
+            <label for="askQ">Your question or topic</label>
+            <div class="chip-row" id="starterChips" aria-label="Quick question starters"></div>
+            <textarea id="askQ" rows="4" placeholder="e.g. Derive the equation for rotational kinetic energy and solve one simple numerical."></textarea>
+            <div class="action-row">
+              <button type="button" class="btn-secondary" id="micBtn" hidden>Speak question</button>
+              <button type="button" class="btn-secondary" id="askClear">Clear</button>
+            </div>
+            <p id="micMsg" class="status-note" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <div>
+                <h3 class="subhead">Ready-to-copy prompt</h3>
+                <span class="muted small" id="promptMeta">0 words</span>
+              </div>
+              <button type="button" class="btn-primary" id="copyPrompt">Copy prompt</button>
+            </div>
+            <pre id="promptOut" class="prompt-preview" tabindex="0"></pre>
+            <p id="copyMsg" class="status-note ok-text" role="status" aria-live="polite"></p>
+          </div>
+
+          <details class="mini-details">
+            <summary>How to use this prompt</summary>
+            <ol class="howto-list">
+              <li>Select your grade, subject, chapter, and language above (you can switch languages anytime).</li>
+              <li>Type or speak the exact concept, numerical, or exam question you want help with.</li>
+              <li>Click <strong>Copy prompt</strong>, then paste it into your preferred AI app. No API key or login is needed here.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2. Study Planner -->
+      <section id="p-plan" class="panel" role="tabpanel" aria-labelledby="tab-plan" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Study planner</h2>
+              <p class="muted">Enter your subjects, exam dates, and needed hours. The planner prioritizes subjects with the most hours left per day until their exam.</p>
+            </div>
+          </div>
+
+          <datalist id="subjectSuggestions"></datalist>
+
+          <div class="row-labels" aria-hidden="true">
+            <span>Subject</span>
+            <span>Exam date</span>
+            <span>Hours</span>
+            <span></span>
+          </div>
+          <div id="rows"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="addRow">+ Add subject</button>
+            <button type="button" class="btn-secondary" id="clearPlan">Clear subjects</button>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div class="field">
+              <label for="daily">Hours per study day</label>
+              <input id="daily" type="number" min="0.5" step="0.5" value="2">
+            </div>
+            <div class="field">
+              <label for="start">Start date (blank = today)</label>
+              <input id="start" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label-text" id="wdLabel">Study days</span>
+            <div id="wd" class="day-pills" role="group" aria-labelledby="wdLabel">
+              <label class="pill"><input type="checkbox" value="1" checked><span>Mon</span></label>
+              <label class="pill"><input type="checkbox" value="2" checked><span>Tue</span></label>
+              <label class="pill"><input type="checkbox" value="3" checked><span>Wed</span></label>
+              <label class="pill"><input type="checkbox" value="4" checked><span>Thu</span></label>
+              <label class="pill"><input type="checkbox" value="5" checked><span>Fri</span></label>
+              <label class="pill"><input type="checkbox" value="6"><span>Sat</span></label>
+              <label class="pill"><input type="checkbox" value="0"><span>Sun</span></label>
+            </div>
+          </div>
+
+          <div class="action-row mt-12">
+            <button type="button" class="btn-primary" id="build">Build timetable</button>
+            <span id="planMsg" class="warn-text" role="alert"></span>
+          </div>
+        </div>
+
+        <div id="planSummary" class="summary-strip" hidden></div>
+        <div id="planWarnings" role="alert"></div>
+        <div id="planOut"></div>
+      </section>
+
+      <!-- 3. Flashcards -->
+      <section id="p-cards" class="panel" role="tabpanel" aria-labelledby="tab-cards" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Review flashcards</h2>
+              <p class="muted">Click the card (or press Enter / Space) to flip it. Filter by grade, subject, or deck to focus your revision.</p>
+            </div>
+            <div class="score-badge" aria-live="polite">
+              <span>Got it</span>
+              <strong id="knownCount">0</strong>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="field">
+              <label for="fcFilterGrade">Grade</label>
+              <select id="fcFilterGrade">
+                <option value="all">All grades</option>
+                <option value="12">Grade 12</option>
+                <option value="11">Grade 11</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcFilterSubject">Subject</label>
+              <select id="fcFilterSubject">
+                <option value="all">All subjects</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcFilterDeck">Deck / tag</label>
+              <select id="fcFilterDeck">
+                <option value="all">All decks</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcSearch">Search</label>
+              <input id="fcSearch" type="search" placeholder="Find a card…">
+            </div>
+          </div>
+
+          <div class="review-meta">
+            <span id="cardCount" class="muted"></span>
+            <span id="cardTags" class="card-tags"></span>
+          </div>
+
+          <button type="button" id="flash" class="flashcard" aria-label="Flip flashcard to show answer">
+            <span class="flash-side" id="flashSide">QUESTION</span>
+            <span class="flash-text" id="flashText">Add a flashcard below to start reviewing.</span>
+            <span class="flash-hint" id="flashHint">Tap to reveal answer</span>
+          </button>
+
+          <div class="review-controls" id="cardBtns" hidden>
+            <div class="btn-group">
+              <button type="button" class="btn-secondary" id="prevCard">Prev</button>
+              <button type="button" class="btn-secondary" id="nextCardBtn">Next</button>
+              <button type="button" class="btn-secondary" id="shuffleCards">Shuffle</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn-secondary" id="againBtn">Review again</button>
+              <button type="button" class="btn-primary" id="knewBtn">Got it</button>
+            </div>
+          </div>
+
+          <div class="review-footer">
+            <button type="button" class="link-btn" id="resetKnown">Reset “Got it” count</button>
+            <span id="reviewMsg" class="status-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="fcFormTitle">Add a new flashcard</h2>
+          <form id="fcForm" novalidate>
+            <div class="grid-3">
+              <div class="field">
+                <label for="fcGrade">Grade</label>
+                <select id="fcGrade">
+                  <option value="12" selected>Grade 12</option>
+                  <option value="11">Grade 11</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fcSubject">Subject</label>
+                <input id="fcSubject" type="text" list="subjectSuggestions" placeholder="e.g. Physics" required>
+              </div>
+              <div class="field">
+                <label for="fcDeck">Deck / tag (optional)</label>
+                <input id="fcDeck" type="text" placeholder="e.g. Formulas, Ch 1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fcFront">Front (question)</label>
+              <textarea id="fcFront" rows="2" placeholder="Write the question or term…" required></textarea>
+            </div>
+            <div class="field">
+              <label for="fcBack">Back (answer)</label>
+              <textarea id="fcBack" rows="3" placeholder="Write the clear, short answer…" required></textarea>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn-primary" id="fcSaveBtn">Add flashcard</button>
+              <button type="button" class="btn-secondary" id="fcCancelEdit" hidden>Cancel edit</button>
+              <span id="fcFormMsg" class="status-note" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <hr class="divider">
+
+          <div class="list-head">
+            <h3 class="subhead">Manage cards (<span id="fcListCount">0</span>)</h3>
+            <span class="muted small">Showing cards that match your filter above</span>
+          </div>
+          <div id="fcList" class="fc-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. Chapter Checklist -->
+      <section id="p-chapters" class="panel" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Grade 12 NEB Chapter Checklist</h2>
+              <p class="muted">Tick chapters as you finish them. Click <strong>Ask</strong> next to any chapter to jump straight to the Question Helper with it selected.</p>
+            </div>
+            <div class="field compact-field">
+              <label for="chGrade">View grade</label>
+              <select id="chGrade">
+                <option value="12" selected>Grade 12</option>
+                <option value="11">Grade 11</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="chGradeNote" class="info-banner" hidden>
+            <p>The preloaded syllabus checklist covers all six <strong>Grade 12</strong> subjects only (no Grade 11 chapters were added). You can still use the Question Helper, Study Planner, and Flashcards for Grade 11.</p>
+            <button type="button" class="btn-secondary" id="switchTo12">Switch to Grade 12 checklist</button>
+          </div>
+
+          <div class="overall-progress">
+            <div class="progress-label">
+              <strong id="overallTitle">Overall progress</strong>
+              <span id="overallStat">0 / 146 completed (0%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBarWrap">
+              <div class="progress-fill" id="overallFill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div class="field">
+              <label for="chSearch">Search chapters</label>
+              <input id="chSearch" type="search" placeholder="Search chapter (e.g. Light, DNA)…">
+            </div>
+            <div class="field">
+              <label>Sections</label>
+              <div class="action-row no-mt">
+                <button type="button" class="btn-secondary" id="expandAll">Expand all</button>
+                <button type="button" class="btn-secondary" id="collapseAll">Collapse all</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-row mt-8" id="chSubjectChips" aria-label="Filter by subject"></div>
+
+          <div id="chapters" class="chapters-wrap mt-12"></div>
+        </div>
+      </section>
+
+      <!-- Backup & Saved Data -->
+      <section class="backup-card" aria-label="Saved data and backup">
+        <details class="mini-details">
+          <summary>Saved data &amp; backup (stored in your browser)</summary>
+          <p class="muted small mt-8">No account, server, or AI key is used. All planner inputs, flashcards, chapter ticks, and theme choices stay in your browser’s <code>localStorage</code>. Export a backup before clearing browser history or switching devices.</p>
+          <div class="action-row mt-8">
+            <button type="button" class="btn-secondary" id="exportData">Export backup (.json)</button>
+            <label class="btn-secondary file-btn" for="importFile">Import backup (.json)</label>
+            <input id="importFile" type="file" accept=".json,application/json" hidden>
+            <button type="button" class="btn-danger-ghost" id="resetAllBtn">Reset all data</button>
+          </div>
+          <div id="resetConfirm" class="confirm-bar" hidden>
+            <span>Delete all saved planner data, flashcards, and chapter ticks?</span>
+            <div class="btn-group">
+              <button type="button" class="btn-danger" id="confirmResetYes">Yes, reset</button>
+              <button type="button" class="btn-secondary" id="confirmResetNo">Cancel</button>
+            </div>
+          </div>
+          <p id="backupMsg" class="status-note" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>NEB Study Hub &middot; Made for Grade 11 &amp; 12 students in Nepal &middot; <a href="../">Back to Portfolio</a></p>
+    </footer>
+  </div>
+
+  <!-- Undo toast for deleted flashcards / quick feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button type="button" class="toast-btn" id="toastUndo" hidden>Undo</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
