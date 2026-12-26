@@ -26,6 +26,12 @@ h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1}h2{font-size:clamp(1.8rem,
 input,textarea{width:100%;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px;margin:4px 0 12px}
 dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:96vw;background:#fff;text-align:right}dialog img{display:block;max-width:92vw;max-height:80vh;margin-top:8px}dialog::backdrop{background:rgba(0,10,16,.88)}
 #top{position:fixed;right:16px;bottom:16px}footer{text-align:center;padding:30px}
+#ai-shell{position:fixed;right:8px;bottom:68px;width:64px;height:64px;display:grid;place-items:center;z-index:5;text-decoration:none}
+#ai-shell img,#ai-shell span{grid-area:1/1}
+#ai-shell img{width:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:shell-spin 8s linear infinite}
+#ai-shell span{position:relative;font-weight:700;font-size:18px;color:#064663}
+@keyframes shell-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#ai-shell img{animation:none}}
 </style></head><body>
 <video class="bg" id="sea" src="ocean.mp4" poster="ocean.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="shade"></div>
 <header><a href="#home"><b><span class="ac">≈</span> BISUDDHA.</b></a>
@@ -59,6 +65,7 @@ dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:96vw;backg
 <form class="card" id="form"><h3>Send a message</h3><label>Your name<input name="n" required></label><label>Your email<input name="e" type="email" required></label><label>Your message<textarea name="m" rows="4" required></textarea></label>
 <div class="row"><button class="main" value="app">Open email app</button><button value="gmail">Open in Gmail</button></div></form></div></section>
 <footer>© 2026 Bisuddha Adhikari</footer><a class="btn" id="top" href="#home" aria-label="Back to top">↑</a>
+<a id="ai-shell" href="aiassistant/" aria-label="Open AI assistant"><img src="aiassistant/shell.png" alt=""><span>AI</span></a>
 <dialog id="zoom"><form method="dialog"><button style="color:#000">Close</button></form><img alt=""></dialog>
 <script>
 const REPO='bisuddha-adhikari/bisuddha-adhikari.github.io', MAIL='bisuddha24@gmail.com';
