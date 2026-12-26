@@ -134,5 +134,5 @@ $('#copy').onclick=e=>navigator.clipboard.writeText(MAIL).then(()=>e.target.text
 $('#form').onsubmit=e=>{e.preventDefault();const f=e.target.elements,q=encodeURIComponent,s=q('Portfolio message from '+f.n.value),b=q(`${f.m.value}\n\nName: ${f.n.value}\nEmail: ${f.e.value}`);
   if(e.submitter&&e.submitter.value==='gmail')window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${s}&body=${b}`,'_blank');else location.href=`mailto:${MAIL}?subject=${s}&body=${b}`};
 </script>
- <a href="aiassistant/" style="position:fixed;right:20px;bottom:80px;z-index:999;padding:14px 18px;border-radius:50px;background:#0077b6;color:#fff;text-decoration:none;font-weight:bold">AI</a>
+<a href="aiassistant/" style="position:fixed;right:20px;bottom:80px;z-index:999;padding:14px 18px;border-radius:50px;background:#0077b6;color:#fff;text-decoration:none;font-weight:bold">AI</a>
 </body></html>
