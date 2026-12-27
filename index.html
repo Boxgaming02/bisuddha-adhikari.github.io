@@ -76,10 +76,10 @@ $('#skills').innerHTML=[['Web Development','Building responsive pages with HTML,
 
 const project=([title,text,...links])=>`<div class="card"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row">${links.filter(l=>/^https?:/.test(l)).map((l,i)=>`<a class="btn" target="_blank" rel="noopener" href="${esc(l)}">${i?'Open second link':'Open project'}</a>`).join('')}</div></div>`;
 const projects=[['Hamro Parivarik Quiz 2083','A Nepali family quiz with multiple rounds, answer reveals, Surprise and Gambling rounds, plus a live 4-team scoreboard (second link).','https://hamroquiz2083.netlify.app/','https://hamroquiz2083scoreboard.netlify.app/'],
-['Orbit Zap Force','A neon arcade space shooter: fly a ship, zap alien robots, clear missions and buy new ships.','/project/game/orbitzapforce/'],
-['Zap Man','A colourful maze chase game with power orbs, coins, skins and upgrades.','/project/game/zapman/'],
-['Stone Garden Snake','A snake game with three difficulty levels, coins, a skin shop and saved games.','/project/game/coincoil/'],
-['Typing Speed Test','Practise typing with paragraphs built around your difficult letters, or take a timed test showing speed and accuracy.','/project/upgradeyourtyping/']];
+['Orbit Zap Force','A neon arcade space shooter: fly a ship, zap alien robots, clear missions and buy new ships.','https://www.bisuddha.info.np/project/game/orbitzapforce/'],
+['Zap Man','A colourful maze chase game with power orbs, coins, skins and upgrades.','https://www.bisuddha.info.np/project/game/zapman/'],
+['Stone Garden Snake','A snake game with three difficulty levels, coins, a skin shop and saved games.','https://www.bisuddha.info.np/project/game/coincoil/'],
+['Typing Speed Test','Practise typing with paragraphs built around your difficult letters, or take a timed test showing speed and accuracy.','https://www.bisuddha.info.np/project/upgradeyourtyping/']];
 $('#plist').innerHTML=projects.map(project).join('');
 const step=([when,title,text])=>`<div class="card"><small class="ac">${esc(when)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
 $('#tlist').innerHTML=[['Present · Bharatpur, Chitwan','Grade 12: Higher Secondary Education','Continuing my higher secondary studies in Nepal while actively exploring modern web technologies, UI craft, and creative problem solving.'],['2083 B.S. · Live launch','Built Hamro Parivarik Quiz & Live Scoreboard','Designed and deployed two connected web apps on Netlify: an interactive Nepali family quiz and a real-time 4-team organizer scoreboard.'],['2026 · Personal brand','Launched bisuddha.info.np','Established my personal digital portfolio to document projects, share achievements, and connect with curious minds worldwide.']].map(step).join('');
