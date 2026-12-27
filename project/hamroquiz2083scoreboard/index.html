@@ -1,15 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz Scoreboard | Bisuddha Adhikari</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hamro Parivarik Quiz Organizer</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #021c27; }
-  iframe { width: 100%; height: 100%; border: 0; display: block; }
-</style>
-</head>
-<body>
-<iframe src="https://hamroquiz2083scoreboard.netlify.app/" title="Quiz Scoreboard" allow="fullscreen; autoplay; gamepad" onload="this.focus()"></iframe>
-</body>
-</html>
+:root{--n:#101b35;--g:#f4c45e;--p:#fbfaf6;--m:#68738a;--l:#e2e6ee}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0d1730,#1b2e50);font-family:Arial,sans-serif;color:#172033}header{text-align:center;color:white;padding:22px 10px}header small{color:var(--g);letter-spacing:2px;font-weight:bold}h1{margin:8px}header p{color:#ccd5e5}main{max-width:1150px;margin:auto;padding:0 12px 30px}.panel{background:var(--p);padding:16px;border-radius:15px;margin:13px 0}h2{font-size:1.1rem;color:var(--n);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.field label{display:block;font-size:.78rem;color:var(--m);font-weight:bold;margin-bottom:5px}input,select{width:100%;padding:10px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit;min-width:0}button{border:0;border-radius:9px;padding:12px;font-weight:bold;font:inherit;cursor:pointer}.ok{background:#dff4e8;color:#086b45}.pass{background:#fff0c9;color:#805500}.bad{background:#fbe5e5;color:#a52d2d}.gold{background:var(--g)}.soft{background:#e9edf4;color:var(--n)}.danger{background:#fae7e7;color:#a32e2e}.notice{background:#edf1f7;padding:11px;border-radius:9px;margin-top:12px;font-size:.85rem}.buttons{display:flex;gap:9px;margin-top:12px}.buttons button{flex:1}.hidden{display:none!important}.wrap{overflow:auto;border:1px solid var(--l);border-radius:9px;background:white}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--l)}thead th{background:var(--n);color:white;font-size:.8rem}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){background:#fafbfe}tfoot td{background:#fff0ca;font-weight:900}.leaders{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.leader{background:white;border:1px solid var(--l);padding:12px;border-radius:9px;text-align:center}.leader b,.leader strong{display:block}.leader strong{font-size:1.8rem;margin:5px}.history{max-height:260px;overflow:auto}.history thead{position:sticky;top:0}.hint{font-size:.8rem;color:var(--m);line-height:1.5}.pos{color:#137b54;font-weight:bold}.neg{color:#b43a3a;font-weight:bold}.footer{text-align:center;color:#ccd5e5;font-size:.8rem;padding:10px}@media(max-width:700px){.grid,.leaders{grid-template-columns:repeat(2,1fr)}.buttons{flex-direction:column}}@media(max-width:400px){.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><small>ORGANIZER CONTROL PANEL</small><h1>🏆 Hamro Parivarik Quiz</h1><p>Four teams • Round-wise scoring</p></header><main>
+<section class="panel"><h2>1. Team names</h2><div class="grid">
+<div class="field"><label>Team 1</label><input id="nameA" value="Team 1" maxlength="28"></div><div class="field"><label>Team 2</label><input id="nameB" value="Team 2" maxlength="28"></div><div class="field"><label>Team 3</label><input id="nameC" value="Team 3" maxlength="28"></div><div class="field"><label>Team 4</label><input id="nameD" value="Team 4" maxlength="28"></div></div></section>
+<section class="panel"><h2>2. Award points</h2><div class="grid">
+<div class="field"><label>Answering team</label><select id="team"><option value="A">Team 1</option><option value="B">Team 2</option><option value="C">Team 3</option><option value="D">Team 4</option></select></div>
+<div class="field"><label>Choose round</label><select id="round"><option value="history">1. History</option><option value="geography">2. Geography</option><option value="games">3. Games & Sports</option><option value="puzzle">4. Puzzle & IQ</option><option value="gaukhane">5. Gau Khane Katha</option><option value="surprise">6. Surprise Round</option><option value="buzzer">7. Buzzer Round</option><option value="rapid">8. Rapid Fire</option></select></div>
+<div class="field hidden" id="setBox"><label>Surprise set</label><select id="set"><option value="diamond">Diamond</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div>
+<div class="field hidden" id="rapidBox"><label>Rapid Fire points</label><input id="rapidPoints" type="number" value="10" step="1"></div>
+<div class="field"><label>Question no. (optional)</label><input id="qno" placeholder="e.g. Q1" maxlength="20"></div></div>
+<div class="notice" id="rule">Correct +10 • Passed +5 • Wrong 0</div>
+<div class="buttons" id="normalBtns"><button class="ok" onclick="award('correct')">✓ Correct (+10)</button><button class="pass" onclick="award('passed')">↪ Pass (+5)</button><button class="bad" onclick="award('wrong')">✕ Wrong (0)</button></div>
+<div class="buttons hidden" id="specialBtns"><button class="ok" onclick="award('correct')">✓ Correct</button><button class="bad" onclick="award('wrong')">✕ Wrong / Deduct</button></div>
+<div class="buttons hidden" id="rapidBtns"><button class="gold" onclick="rapid()">Add entered Rapid Fire points</button></div>
+<p class="hint">Pass: award +5 to the current team, then select the next team to receive the direct question. Surprise and Buzzer do not allow passing.</p><div id="status" class="hint">Choose a team and round, then tap the result.</div></section>
+<section class="panel"><h2>3. Complete scoreboard — all rounds in one table</h2><div class="buttons"><button class="gold" onclick="showLeaderboard()">🏆 Show Overall Leaderboard</button><button class="gold" onclick="showGrandTotal()">📊 Show Grand Total</button></div><div id="leaderboardBox" class="notice hidden"><h3>🏆 Overall Leaderboard — Current Standings</h3><div class="leaders" id="leaders"></div></div><div id="grandTotalBox" class="notice hidden"><h3>📊 Grand Total — All Teams</h3><div id="grandTotalText"></div></div><div class="wrap" style="margin-top:10px"><table><thead><tr><th>Round</th><th id="hA">Team 1</th><th id="hB">Team 2</th><th id="hC">Team 3</th><th id="hD">Team 4</th><th>Round total</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>5. Score history</h2><div class="buttons"><button class="soft" onclick="undo()">Undo last</button><button class="danger" onclick="resetAll()">Reset all scores</button></div><div class="wrap history" style="margin-top:10px"><table><thead><tr><th>#</th><th>Team</th><th>Round</th><th>Result</th><th>Points</th></tr></thead><tbody id="logRows"><tr><td colspan="5">No entries yet</td></tr></tbody></table></div><p class="hint">Scores save automatically in this browser on this device.</p></section>
+<div class="footer">Hamro Parivarik Quiz • Organizer scoreboard</div></main>
+<script>
+const T=['A','B','C','D'],R=[['history','1. History'],['geography','2. Geography'],['games','3. Games & Sports'],['puzzle','4. Puzzle & IQ'],['gaukhane','5. Gau Khane Katha'],['surprise','6. Surprise Round'],['buzzer','7. Buzzer Round'],['rapid','8. Rapid Fire']],normal=R.slice(0,5).map(x=>x[0]),$=x=>document.getElementById(x);
+function fresh(){let s={names:{A:'Team 1',B:'Team 2',C:'Team 3',D:'Team 4'},scores:{},log:[]};T.forEach(t=>{s.scores[t]={};R.forEach(r=>s.scores[t][r[0]]=0)});return s}
+function load(){try{let s=JSON.parse(localStorage.getItem('quizScoreboardOrganizer'));if(s&&s.scores&&s.log)return s}catch(e){}return fresh()}
+let S=load();function save(){try{localStorage.setItem('quizScoreboardOrganizer',JSON.stringify(S))}catch(e){}}
+function nm(t){return S.names[t]||'Team '+(T.indexOf(t)+1)}function total(t){return R.reduce((a,r)=>a+S.scores[t][r[0]],0)}function rn(id){return R.find(r=>r[0]===id)[1]}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ui(){
+ let r=$('round').value,set=$('set').value;$('setBox').classList.toggle('hidden',r!=='surprise');$('rapidBox').classList.toggle('hidden',r!=='rapid');$('normalBtns').classList.toggle('hidden',!normal.includes(r));$('specialBtns').classList.toggle('hidden',!(r==='surprise'||r==='buzzer'));$('rapidBtns').classList.toggle('hidden',r!=='rapid');
+ let msg=normal.includes(r)?'Correct +10 • Passed +5 • Wrong 0':r==='buzzer'?'Buzzer: Correct +20 • Wrong −10 • No passing':r==='surprise'?set[0].toUpperCase()+set.slice(1)+': Correct +'+({diamond:40,silver:30,bronze:20}[set])+' • Wrong '+({diamond:-20,silver:-15,bronze:-10}[set])+' • No passing':'Enter the points to award for this Rapid Fire turn.';$('rule').textContent=msg;
+}
+function add(t,r,p,result){S.scores[t][r]+=p;let detail=result+($('qno').value.trim()?' — '+$('qno').value.trim():'');S.log.push({t,team:nm(t),r,detail,p});save();render();$('status').textContent=nm(t)+': '+detail+' ('+(p>0?'+':'')+p+' points).'}
+function award(result){let t=$('team').value,r=$('round').value;if(r==='rapid')return;let p;if(normal.includes(r))p=result==='correct'?10:result==='passed'?5:0;else if(r==='buzzer')p=result==='correct'?20:-10;else{let set=$('set').value;p=({diamond:result==='correct'?40:-20,silver:result==='correct'?30:-15,bronze:result==='correct'?20:-10})[set];result+=' — '+set[0].toUpperCase()+set.slice(1)}add(t,r,p,result)}
+function rapid(){let v=$('rapidPoints').value;if(v.trim()===''||!Number.isFinite(+v)){alert('Enter Rapid Fire points');return}add($('team').value,'rapid',+v,'Rapid Fire manual score')}
+function render(){
+ T.forEach(t=>{$('name'+t).value=nm(t);$('h'+t).textContent=nm(t);$('team').querySelector('option[value="'+t+'"]').textContent=nm(t)});
+ $('rows').innerHTML=R.map(([id,label])=>{let a=T.map(t=>S.scores[t][id]);return `<tr><td>${label}</td>${T.map(t=>`<td>${S.scores[t][id]}</td>`).join('')}<td>${a.reduce((x,y)=>x+y,0)}</td></tr>`}).join('');
+
+ $('logRows').innerHTML=S.log.length?S.log.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.team)}</td><td>${rn(e.r)}</td><td>${esc(e.detail)}</td><td class="${e.p>=0?'pos':'neg'}">${e.p>0?'+':''}${e.p}</td></tr>`).reverse().join(''):'<tr><td colspan="5">No entries yet</td></tr>';
+}
+function showLeaderboard(){
+ let ranking=T.map(t=>({team:t,name:nm(t),score:total(t)})).sort((a,b)=>b.score-a.score);
+ $('leaders').innerHTML=ranking.map((x,i)=>`<div class="leader"><b>${i+1}. ${esc(x.name)}</b><strong>${x.score}</strong><small>points so far</small></div>`).join('');
+ $('leaderboardBox').classList.remove('hidden');
+ $('grandTotalBox').classList.add('hidden');
+}
+function showGrandTotal(){
+ let sums=T.map(t=>total(t));
+ let grand=sums.reduce((a,b)=>a+b,0);
+ $('grandTotalText').innerHTML='<div class="wrap"><table style="min-width:0"><thead><tr><th>Team</th><th>Total points</th></tr></thead><tbody>'+T.map((t,i)=>`<tr><td>${esc(nm(t))}</td><td><b>${sums[i]}</b></td></tr>`).join('')+`</tbody><tfoot><tr><td>ALL TEAMS GRAND TOTAL</td><td>${grand}</td></tr></tfoot></table></div>`;
+ $('grandTotalBox').classList.remove('hidden');
+ $('leaderboardBox').classList.add('hidden');
+}
+function undo(){if(!S.log.length){alert('No score to undo');return}let e=S.log.pop();S.scores[e.t][e.r]-=e.p;save();render();$('status').textContent='Last score entry undone.'}
+function resetAll(){if(!confirm('Clear all four teams scores and history?'))return;S=fresh();save();render();$('status').textContent='Scoreboard reset.'}
+T.forEach(t=>$('name'+t).addEventListener('input',()=>{S.names[t]=$('name'+t).value;save();render()}));$('round').addEventListener('change',ui);$('set').addEventListener('change',ui);render();ui();
+</script></body></html>
