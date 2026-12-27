@@ -1,15 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stone Garden Snake | Bisuddha Adhikari</title>
+<title>Stone Garden Snake</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #021c27; }
-  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #173b35; color: #f2f7e9; font-family: "Trebuchet MS", sans-serif;
+         min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+  main { width: min(100%, 440px); text-align: center; }
+  section { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  [hidden] { display: none !important; }
+  .row { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  .row > button { flex: 1; }
+  canvas { width: 100%; aspect-ratio: 1; border-radius: 12px; touch-action: none; }
+  button { font: inherit; font-weight: bold; padding: 11px 14px; border: 2px solid #ffcf4a; border-radius: 8px;
+           background: transparent; color: #f2f7e9; cursor: pointer; }
+  button.on { background: #ffcf4a; color: #173b35; }
+  button:disabled { opacity: .5; cursor: default; }
+  .swatch { width: 60px; height: 20px; border-radius: 6px; }
 </style>
 </head>
 <body>
-<iframe src="https://coincoil.netlify.app/" title="Stone Garden Snake" allow="fullscreen; autoplay; gamepad" onload="this.focus()"></iframe>
+<main>
+  <section id="home">
+    <h1>Stone Garden Snake</h1>
+    <p>Coins: <b class="coins"></b></p>
+    <div class="row" id="levels">
+      <button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button>
+    </div>
+    <p id="homeBest"></p>
+    <button id="resume">Continue saved game</button>
+    <button id="start" class="on">New game</button>
+    <button id="openShop">Skin shop</button>
+    <button class="sound"></button>
+    <p>Arrow keys, WASD or swipe to move. Space pauses.</p>
+  </section>
+
+  <section id="shop" hidden>
+    <h2>Skin shop</h2>
+    <p>Coins: <b class="coins"></b></p>
+    <div id="items"></div>
+    <button class="back">Back to home</button>
+  </section>
+
+  <section id="play" hidden>
+    <div class="row"><span id="score"></span><span>Coins: <b class="coins"></b></span><span id="best"></span></div>
+    <canvas id="game" width="600" height="600" aria-label="Snake game board"></canvas>
+    <div class="row"><button id="pause">Pause</button><button class="sound"></button><button class="back">Home</button></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const N = 20, C = 30, KEY = 'stoneGardenSave';
+const ctx = $('#game').getContext('2d');
+const LEVELS = {
+  easy:   { delay: 190, min: 120, stone: 8 },
+  medium: { delay: 140, min: 85,  stone: 5 },
+  hard:   { delay: 100, min: 60,  stone: 3 }
+};
+const SKINS = {
+  ocean:    { name: 'Ocean',    price: 0,  colors: ['#2f6fbd'] },
+  ember:    { name: 'Ember',    price: 10, colors: ['#e8622c', '#f59a23'] },
+  grape:    { name: 'Grape',    price: 20, colors: ['#7b3fa0', '#a566c9'] },
+  midnight: { name: 'Midnight', price: 35, colors: ['#202b45', '#4b5d8c'] },
+  rainbow:  { name: 'Rainbow',  price: 60, colors: ['#e8483f', '#f59a23', '#ffe14a', '#2f9e55', '#2f6fbd', '#7b3fa0'] }
+};
+
+// ---------- Saving ----------
+const save = { coins: 0, owned: ['ocean'], skin: 'ocean', level: 'medium', sound: true,
+               best: { easy: 0, medium: 0, hard: 0 }, run: null };
+try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+// ---------- Sound (made in code, no audio files) ----------
+let audio, note = 0;
+function beep(freq, len, type = 'square', vol = 0.06) {
+  if (!save.sound || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + len);
+  o.connect(g).connect(audio.destination);
+  o.start();
+  o.stop(audio.currentTime + len);
+}
+function unlockAudio() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+  } catch (e) {}
+}
+const TUNE = [262, 330, 392, 330, 294, 349, 440, 349, 330, 392, 494, 392, 294, 349, 392, 294];
+setInterval(() => {
+  if (state === 'playing') beep(TUNE[note++ % TUNE.length], 0.22, 'triangle', 0.04);
+}, 250);
+
+// ---------- Game ----------
+let run, prev, queue = [], state = 'ready', acc = 0, last = 0, shown = 0;
+const same = (a, b) => a.x === b.x && a.y === b.y;
+const copy = list => list.map(s => ({ ...s }));
+
+function freeCell() {
+  const free = [], head = run.snake[0];
+  const used = [...run.snake, ...run.stones, run.food, run.gold, run.coin].filter(Boolean);
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
+    const c = { x, y };
+    if (Math.abs(x - head.x) + Math.abs(y - head.y) >= 5 && !used.some(o => same(o, c))) free.push(c);
+  }
+  return free[Math.floor(Math.random() * free.length)] || null;
+}
+
+function newRun() {
+  run = { level: save.level, snake: [{ x: 6, y: 10 }, { x: 5, y: 10 }, { x: 4, y: 10 }],
+          dir: { x: 1, y: 0 }, stones: [], food: null, gold: null, coin: null,
+          score: 0, nextStone: LEVELS[save.level].stone };
+  run.food = freeCell();
+  save.run = run;
+}
+
+function gameOver() {
+  state = 'over';
+  save.run = null;
+  persist();
+  beep(110, 0.6, 'sawtooth', 0.1);
+  $('#pause').textContent = 'Play again';
+}
+
+function step() {
+  if (queue.length) run.dir = queue.shift();
+  const s = run.snake;
+  prev = copy(s);
+  const head = { x: s[0].x + run.dir.x, y: s[0].y + run.dir.y };
+  const eatsFood = run.food && same(head, run.food);
+  const eatsGold = run.gold && same(head, run.gold);
+  const body = eatsFood || eatsGold ? s : s.slice(0, -1);
+
+  if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N ||
+      body.some(p => same(p, head)) || run.stones.some(p => same(p, head))) return gameOver();
+
+  s.unshift(head);
+  if (eatsFood) { run.score += 1; run.food = freeCell(); beep(660, 0.12); }
+  else if (eatsGold) { run.score += 3; run.gold = null; beep(880, 0.25); }
+  else s.pop();
+
+  if (run.coin && same(head, run.coin)) {
+    save.coins++;
+    run.coin = null;
+    beep(1320, 0.18, 'sine', 0.12);
+  }
+  // Coins and gold fruit appear at random and vanish after a while
+  if (run.coin && --run.coin.life <= 0) run.coin = null;
+  if (run.gold && --run.gold.life <= 0) run.gold = null;
+  if (!run.coin && Math.random() < 0.04) {
+    const c = freeCell();
+    if (c) run.coin = { ...c, life: 50 };
+  }
+  if (eatsFood && !run.gold && Math.random() < 0.2) {
+    const c = freeCell();
+    if (c) run.gold = { ...c, life: 45 };
+  }
+  while (run.score >= run.nextStone) {
+    const c = freeCell();
+    if (c) run.stones.push(c);
+    run.nextStone += LEVELS[run.level].stone;
+  }
+  save.best[run.level] = Math.max(save.best[run.level], run.score);
+  if (!run.food) return gameOver();
+  persist();
+  update();
+}
+
+// ---------- Drawing ----------
+function box(x, y, color, pad, radius) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x * C + pad, y * C + pad, C - pad * 2, C - pad * 2, radius);
+  else ctx.rect(x * C + pad, y * C + pad, C - pad * 2, C - pad * 2);
+  ctx.fill();
+}
+
+function draw(t) {
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
+    ctx.fillStyle = (x + y) % 2 ? '#a9d46c' : '#b4dc78';
+    ctx.fillRect(x * C, y * C, C, C);
+  }
+  run.stones.forEach(p => box(p.x, p.y, '#66716d', 2, 10));
+  if (run.food) box(run.food.x, run.food.y, '#e8483f', 5, 12);
+  if (run.gold) box(run.gold.x, run.gold.y, '#fff2a8', 3, 4);
+  if (run.coin) {
+    box(run.coin.x, run.coin.y, '#b97d00', 4, 11);
+    box(run.coin.x, run.coin.y, '#ffcf4a', 7, 8);
+  }
+  const colors = SKINS[save.skin].colors;
+  for (let i = run.snake.length - 1; i >= 0; i--) {
+    const a = prev[i] || prev[prev.length - 1], b = run.snake[i];
+    const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+    box(x, y, colors[i % colors.length], 1, 10);
+    if (!i) box(x, y, '#fff', 11, 5);
+  }
+  if (state !== 'playing') {
+    ctx.fillStyle = 'rgba(23,59,53,.75)';
+    ctx.fillRect(0, 0, 600, 600);
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 40px Trebuchet MS';
+    ctx.fillText(state === 'over' ? 'Game over: ' + run.score : 'Paused', 300, 310);
+  }
+}
+
+function loop(now) {
+  if (!$('#play').hidden) {
+    const L = LEVELS[run.level], delay = Math.max(L.min, L.delay - run.score * 2);
+    if (state === 'playing') {
+      acc += Math.min(now - last, 100);
+      while (acc >= delay && state === 'playing') { step(); acc -= delay; }
+      shown = state === 'playing' ? acc / delay : 0;
+    }
+    draw(shown);
+  }
+  last = now;
+  requestAnimationFrame(loop);
+}
+
+// ---------- Screens ----------
+function update() {
+  $$('.coins').forEach(e => e.textContent = save.coins);
+  $$('.sound').forEach(e => e.textContent = 'Sound: ' + (save.sound ? 'on' : 'off'));
+  $$('#levels button').forEach(e => e.className = e.dataset.l === save.level ? 'on' : '');
+  $('#homeBest').textContent = 'Best on ' + save.level + ': ' + save.best[save.level];
+  $('#resume').hidden = !save.run;
+  if (run) {
+    $('#score').textContent = 'Score: ' + run.score;
+    $('#best').textContent = 'Best: ' + save.best[run.level];
+  }
+}
+
+function show(id) {
+  $$('section').forEach(e => e.hidden = e.id !== id);
+  update();
+}
+
+function begin(saved) {
+  unlockAudio();
+  if (saved) run = save.run; else newRun();
+  prev = copy(run.snake);
+  queue = []; acc = 0; shown = 0;
+  state = saved ? 'paused' : 'playing';
+  $('#pause').textContent = saved ? 'Resume' : 'Pause';
+  persist();
+  show('play');
+}
+
+function togglePause() {
+  unlockAudio();
+  if (state === 'over') return begin(false);
+  state = state === 'playing' ? 'paused' : 'playing';
+  $('#pause').textContent = state === 'playing' ? 'Pause' : 'Resume';
+}
+
+function renderShop() {
+  $('#items').innerHTML = '';
+  for (const [id, skin] of Object.entries(SKINS)) {
+    const owned = save.owned.includes(id);
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.marginBottom = '8px';
+    row.innerHTML = `<div class="swatch" style="background:linear-gradient(90deg,${[...skin.colors, skin.colors[0]]})"></div><span>${skin.name}</span>`;
+    const b = document.createElement('button');
+    b.style.flex = '0 0 130px';
+    b.textContent = save.skin === id ? 'In use' : owned ? 'Use' : 'Buy: ' + skin.price;
+    b.disabled = save.skin === id || (!owned && save.coins < skin.price);
+    b.onclick = () => {
+      if (!owned) { save.coins -= skin.price; save.owned.push(id); }
+      save.skin = id;
+      persist(); update(); renderShop();
+    };
+    row.append(b);
+    $('#items').append(row);
+  }
+}
+
+// ---------- Controls ----------
+$('#start').onclick = () => {
+  begin(false);
+};
+$('#resume').onclick = () => begin(true);
+$('#pause').onclick = togglePause;
+$('#openShop').onclick = () => { renderShop(); show('shop'); };
+$$('.back').forEach(b => b.onclick = () => { if (state === 'playing') togglePause(); persist(); show('home'); });
+$$('.sound').forEach(b => b.onclick = () => { save.sound = !save.sound; persist(); update(); });
+$$('#levels button').forEach(b => b.onclick = () => { save.level = b.dataset.l; persist(); update(); });
+document.addEventListener('click', e => e.target.blur && e.target.blur());
+
+function turn(x, y) {
+  if (state !== 'playing') return;
+  const from = queue.length ? queue[queue.length - 1] : run.dir;
+  if ((x === -from.x && y === -from.y) || (x === from.x && y === from.y)) return;
+  if (queue.length < 2) queue.push({ x, y });
+}
+const keys = { arrowup: [0,-1], w: [0,-1], arrowdown: [0,1], s: [0,1],
+               arrowleft: [-1,0], a: [-1,0], arrowright: [1,0], d: [1,0] };
+addEventListener('keydown', e => {
+  if ($('#play').hidden) return;
+  const k = e.key.toLowerCase();
+  if (keys[k]) { e.preventDefault(); turn(...keys[k]); }
+  else if (k === ' ') { e.preventDefault(); if (!e.repeat) togglePause(); }
+});
+let touch = null;
+$('#game').addEventListener('pointerdown', e => touch = { x: e.clientX, y: e.clientY });
+$('#game').addEventListener('pointermove', e => {
+  if (!touch) return;
+  const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0);
+  else turn(0, Math.sign(dy));
+  touch = { x: e.clientX, y: e.clientY };
+});
+addEventListener('pointerup', () => touch = null);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state === 'playing') togglePause();
+});
+
+show('home');
+requestAnimationFrame(loop);
+</script>
 </body>
 </html>
