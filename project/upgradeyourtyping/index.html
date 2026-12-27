@@ -1,15 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upgrade Your Typing | Bisuddha Adhikari</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing Speed Test</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #021c27; }
-  iframe { width: 100%; height: 100%; border: 0; display: block; }
-</style>
-</head>
-<body>
-<iframe src="https://upgradeyourtyping.netlify.app/" title="Upgrade Your Typing" allow="fullscreen; autoplay; gamepad" onload="this.focus()"></iframe>
-</body>
-</html>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:linear-gradient(#0b6b85,#04202b) fixed;color:#eefcff;font:16px/1.6 "Segoe UI",system-ui,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(760px,100%);text-align:center}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+button{font:inherit;font-weight:600;color:inherit;background:#062b39;border:1px solid #2b6472;border-radius:10px;padding:8px 18px;cursor:pointer}button.on{background:#55e6e6;color:#032329}
+[hidden]{display:none!important}.box{background:#062b39;border-radius:12px;padding:10px 18px;min-width:120px}.box b{display:block;font-size:1.8rem;color:#55e6e6}
+#text{background:#062b39;border-radius:16px;padding:20px;font:1.35rem/2 Consolas,monospace;text-align:left;height:10.8rem;overflow:hidden;position:relative;color:#8fb4bd;user-select:none}
+.ok{color:#fff}.bad{color:#ff8a80;background:#58212a}.cur{border-bottom:3px solid #55e6e6}
+textarea{width:100%;margin-top:14px;font:inherit;padding:12px;border-radius:12px;border:2px solid #55e6e6;background:#eefcff;color:#032329;resize:none}
+</style></head><body><main>
+<h1>Typing Speed Test</h1><div class="row" id="tabs"><button data-m="practice" class="on">Typing Practice</button><button data-m="test">Speed Test</button></div>
+<p id="help"></p>
+<div class="row" id="times"><button data-t="15">15s</button><button data-t="30" class="on">30s</button><button data-t="60">60s</button></div>
+<div class="row"><div class="box" id="timebox">Time<b id="time">30</b></div><div class="box">WPM<b id="wpm">0</b></div><div class="box">Accuracy<b id="acc">100%</b></div><div class="box" id="bestbox">Best<b id="best">0</b></div></div>
+<div id="text"></div>
+<textarea id="in" rows="2" aria-label="Type here" placeholder="Start typing here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<p id="msg" aria-live="polite"></p><div class="row"><button id="again">Restart</button><button id="forget">Reset letter history</button></div>
+</main><script>
+const W=('the sea is calm and blue today a small fish can swim very fast we learn new skills with daily practice good code is simple and clear every student can build great things '
++'friends play games after school mountains rivers and forests make our country beautiful read write think create something useful for people '
++'quick quiet queen quiz square equal unique question jazz zero zone size lazy puzzle freeze prize box fox next six text mix exam relax expert '
++'joy jump just enjoy object major judge kind keep book walk knock think know vivid voice travel seven move give yellow year young my away yes '
++'wind window flower grow draw map paper happy puppy supply bubble bread table habit rabbit coffee office left after offer glass egg bag giggle high hand healthy sheet '
++'moon mango number often nine sunny rain run train red door add dad middle light hill little all tall call ice city music magic dance').split(' ');
+const $=id=>document.getElementById(id),input=$('in');
+let mode='practice',limit=30,text,start,timer,done,keys,hits,prev,last,stats={};
+try{stats=JSON.parse(localStorage.getItem('letters'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('letters',JSON.stringify(stats))}catch(e){}};
+const pick=a=>a[Math.random()*a.length|0];
+function weak(){const all=Object.values(stats),T=all.reduce((a,s)=>a+s.t,0),N=all.reduce((a,s)=>a+s.n,0),avg=N?T/N:0;
+  return Object.entries(stats).map(([c,s])=>[c,(s.a?s.m/s.a:0)+(s.n>=5&&avg?Math.max(0,s.t/s.n/avg-1.3)*.3:0)])
+    .filter(x=>x[1]>.05).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
+function words(n){const w=mode==='practice'?weak():[],out=[];
+  while(out.length<n){let list=W;if(w.length&&Math.random()<.75){const c=pick(w);list=W.filter(x=>x.includes(c))}
+    const x=pick(list);if(x!==out[out.length-1])out.push(x)}
+  return out.join(' ')}
+function learn(c,ok,gap){if(!/^[a-z]$/.test(c))return;const s=stats[c]||(stats[c]={a:0,m:0,t:0,n:0});
+  s.a++;if(!ok)s.m++;else if(gap>0&&gap<2000){s.t+=gap;s.n++}
+  if(s.a>30){s.a/=2;s.m/=2;s.t/=2;s.n/=2}}
+const getBest=()=>{try{return +localStorage.getItem('best'+limit)||0}catch(e){return 0}};
+function help(){const w=weak();$('help').textContent=mode==='test'?'Choose a time, then start typing. The timer starts with your first letter.'
+  :w.length?'Practising your difficult letters: '+w.join(', ').toUpperCase():'Type the paragraph. Difficult letters will be detected as you type.'}
+function reset(){clearInterval(timer);start=last=0;done=false;keys=hits=0;prev='';text=words(mode==='practice'?30:80);input.value='';input.disabled=false;
+  const t=mode==='test';$('times').hidden=$('timebox').hidden=$('bestbox').hidden=!t;$('forget').hidden=t;
+  $('again').textContent=t?'Restart':'New paragraph';
+  $('time').textContent=limit;$('wpm').textContent=0;$('acc').textContent='100%';$('best').textContent=getBest();$('msg').textContent='';help();draw();$('text').scrollTop=0}
+function draw(){const v=input.value;$('text').innerHTML=[...text].map((c,i)=>`<span class="${i<v.length?(v[i]===c?'ok':'bad'):i===v.length?'cur':''}">${c}</span>`).join('');
+  const cur=document.querySelector('.cur');if(cur)$('text').scrollTop=Math.max(0,cur.offsetTop-60)}
+function score(){const v=input.value,ms=Date.now()-start,sec=mode==='test'?Math.min(limit,ms/1000):ms/1000;
+  const good=[...v].filter((c,i)=>c===text[i]).length,wpm=Math.round(good/5/(Math.max(sec,1)/60));
+  $('wpm').textContent=wpm;$('acc').textContent=(keys?Math.round(hits/keys*100):100)+'%';return wpm}
+function finish(msg){clearInterval(timer);done=true;input.disabled=true;save();$('msg').textContent=msg}
+function tick(){const left=limit-(Date.now()-start)/1000;$('time').textContent=Math.max(0,Math.ceil(left));const wpm=score();
+  if(left<=0){const record=wpm>getBest();if(record){try{localStorage.setItem('best'+limit,wpm)}catch(e){}$('best').textContent=wpm}
+    finish(`Time's up! You typed ${wpm} words per minute.`+(record?' New best!':''))}}
+input.oninput=()=>{if(done)return;const now=Date.now();if(!start){start=now;if(mode==='test')timer=setInterval(tick,200)}
+  const v=input.value.toLowerCase();if(v!==input.value)input.value=v;
+  let i=0;while(i<prev.length&&i<v.length&&prev[i]===v[i])i++;
+  const single=v.length===prev.length+1;
+  for(;i<v.length&&i<text.length;i++){const ok=v[i]===text[i];keys++;if(ok)hits++;learn(text[i],ok,single&&last?now-last:0)}
+  prev=v;last=now;
+  if(mode==='test'&&text.length-v.length<100)text+=' '+words(40);
+  draw();const wpm=score();
+  if(mode==='practice'&&v.length>=text.length){finish(`Well done! ${wpm} words per minute. Press "New paragraph" to continue.`);help()}};
+input.onpaste=input.ondrop=e=>e.preventDefault();
+input.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+const select=(box,b)=>[...$(box).children].forEach(x=>x.classList.toggle('on',x===b));
+$('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;save();mode=m;select('tabs',e.target);reset();input.focus()};
+$('times').onclick=e=>{if(!e.target.dataset.t)return;limit=+e.target.dataset.t;select('times',e.target);reset();input.focus()};
+$('again').onclick=()=>{save();reset();input.focus()};
+$('forget').onclick=()=>{stats={};save();reset();input.focus()};
+addEventListener('pagehide',save);
+reset();
+</script></body></html>
