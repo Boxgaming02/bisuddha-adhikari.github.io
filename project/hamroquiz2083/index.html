@@ -1,15 +1,482 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamro Parivarik Quiz 2083 | Bisuddha Adhikari</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>हाम्रो पारिवारिक क्विज</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #021c27; }
-  iframe { width: 100%; height: 100%; border: 0; display: block; }
+:root{
+ --navy:#101b35;--navy2:#172b4d;--blue:#2457a7;--gold:#e6b85c;
+ --paper:#f3f6fb;--ink:#182338;--muted:#66758d;--white:#fff;
+ --line:#dce4ef;--green:#147d58;--shadow:0 18px 48px rgba(16,27,53,.11)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);color:var(--ink);font-family:"Noto Sans Devanagari","Mangal","Kalimati",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.hero{min-height:62vh;padding:76px 20px 62px;display:grid;place-items:center;text-align:center;color:white;position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 10%,rgba(230,184,92,.20),transparent 34%),radial-gradient(ellipse at 90% 90%,rgba(64,122,194,.30),transparent 38%),linear-gradient(135deg,#0b1428,#172b4d 55%,#1e477a)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.10);border-radius:50%;width:420px;height:420px;pointer-events:none}
+.hero:before{top:-260px;right:-90px}.hero:after{bottom:-330px;left:-80px;width:560px;height:560px}
+.hero-inner{max-width:850px;position:relative;z-index:1}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#f5d58e;font-size:.82rem;font-weight:900}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:18px 0 14px;line-height:1.22;text-shadow:0 4px 22px #0003}
+.hero p{font-size:1.08rem;color:#dce7f5;margin:0 auto 30px;max-width:650px}
+.primary,.secondary,.back-btn,.next-btn,.sound-toggle{border:1px solid transparent;border-radius:13px;padding:13px 21px;font-weight:850;transition:transform .18s,box-shadow .18s,background .18s}
+.primary{background:linear-gradient(135deg,#f2d18a,#dca943);color:#172033;box-shadow:0 9px 24px #0003}
+.primary:hover,.secondary:hover,.back-btn:hover,.next-btn:hover,.sound-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0b1a3022}
+.sound-toggle{position:absolute;z-index:2;right:20px;top:18px;background:#ffffff18;border-color:#ffffff45;color:white;padding:9px 14px;font-size:.9rem}
+main{max-width:1080px;margin:auto;padding:36px 18px 76px}
+.section-title{text-align:center;margin:0 0 24px;color:var(--navy);font-size:clamp(1.55rem,4vw,2.1rem)}
+.rules-section{padding:28px 0 48px}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.rule{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 7px 22px #1023440a;line-height:1.75}
+.rule-num{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#e7eef9;color:var(--blue);font-weight:900;margin-right:8px}
+.rounds-section{padding:28px 0}
+.round-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.round-card{border:1px solid var(--line);background:white;border-radius:17px;padding:20px;text-align:left;box-shadow:0 7px 22px #1023440a;display:flex;align-items:center;gap:14px;color:var(--ink);font-weight:850;font-size:1.03rem;transition:.2s}
+.round-card:hover{border-color:#9bb8df;background:#f9fbff;transform:translateY(-3px);box-shadow:0 14px 28px #10234414}
+.round-index{flex:0 0 43px;height:43px;border-radius:13px;background:linear-gradient(145deg,var(--navy2),#315b8d);color:white;display:grid;place-items:center;box-shadow:0 5px 12px #172b4d2b}
+.hidden{display:none!important}
+.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow);margin-top:26px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.panel h2{margin:0;color:var(--navy);font-size:1.65rem}
+.back-btn{background:#edf1f7;color:#263750;border-color:#dbe3ee}
+.number-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:12px}
+.number-btn{border:1px solid #cbd9ec;background:linear-gradient(180deg,#fff,#f0f5fc);color:#1d4d86;border-radius:14px;min-height:60px;font-size:1.2rem;font-weight:900;box-shadow:0 4px 10px #172b4d0a;transition:.18s}
+.number-btn:hover{background:#e5eefb;border-color:#8baedb;transform:translateY(-2px)}
+.question-card{background:linear-gradient(145deg,#fff,#f7f9fd);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,28px);box-shadow:0 9px 24px #1023440a}
+.q-label{font-size:.9rem;color:var(--muted);font-weight:850;letter-spacing:.03em}
+.question-text{font-size:clamp(1.2rem,3.8vw,1.7rem);line-height:1.7;margin:14px 0 24px;font-weight:850;color:#152744}
+.answer-box{border-left:5px solid var(--green);background:linear-gradient(90deg,#eaf7f1,#f4fbf7);border-radius:13px;padding:17px 19px;margin-top:17px;line-height:1.75}
+.answer-box strong{font-size:1.22rem;color:#11583f}
+.english{color:#40516a;font-weight:650}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:linear-gradient(135deg,#285b9d,#1d477e);color:white;box-shadow:0 5px 14px #1d477e24}
+.next-btn{background:linear-gradient(135deg,#147d68,#0d6655);color:white}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.set-card{border:1px solid var(--line);border-radius:17px;padding:22px;background:linear-gradient(180deg,#fff,#f9fbfe);text-align:center;box-shadow:0 6px 18px #10234408}
+.set-card h3{font-size:1.35rem;margin:0 0 8px;color:var(--navy)}
+.set-card p{color:var(--muted);margin:0 0 14px}
+.set-card button{border:0;border-radius:12px;background:linear-gradient(135deg,#285b9d,#1d477e);color:white;padding:11px 18px;font-weight:850}
+.diamond{border-top:5px solid #6c9fda}.silver{border-top:5px solid #9aa9bb}.bronze{border-top:5px solid #c58c55}
+.reveal-card{background:linear-gradient(145deg,#fffaf0,#fff4df);border:1px solid #f0d9a8;border-radius:19px;padding:25px;text-align:center}
+.reveal-card h2{color:#82551c}
+.rapid-item{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.75}
+.rapid-item:last-child{border-bottom:0}
+.rapid-item strong{display:block}
+.footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:.9rem}
+.notice{font-size:.92rem;color:var(--muted);margin-top:16px}
+@media(max-width:520px){.hero{min-height:55vh;padding:68px 16px 48px}.sound-toggle{right:12px;top:12px}.panel{padding:16px}.number-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.buzzer-media{margin:18px 0;border:1px solid var(--line);border-radius:16px;padding:14px;background:#f7f9fd}
+.buzzer-media audio,.buzzer-media video{display:block;width:100%;max-width:100%;border-radius:12px}
+.buzzer-media img{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:12px;background:#e8edf5}
+.media-caption{font-size:.9rem;color:var(--muted);font-weight:750;margin:0 0 10px}
+
+.buzzer-card #buzzerMediaStage{margin:16px 0}
+.buzzer-card .buzzer-media{width:100%;max-width:100%;margin:0 auto 12px}
+.buzzer-card .buzzer-media video{width:100%;max-height:70vh;object-fit:contain;background:#050914}
+.buzzer-card .buzzer-media img{width:100%;max-height:70vh;object-fit:contain;cursor:zoom-in}
+.media-fullscreen-btn{display:block;margin:10px auto 0}
+.buzzer-photo-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.96);align-items:center;justify-content:center;padding:18px}
+.buzzer-photo-overlay.open{display:flex}
+.buzzer-photo-overlay img{max-width:100%;max-height:100%;object-fit:contain}
+.buzzer-photo-overlay .photo-close{position:absolute;top:14px;right:14px;border:0;border-radius:50%;width:44px;height:44px;font-size:24px;background:#fff;color:#111;cursor:pointer}
 </style>
 </head>
 <body>
-<iframe src="https://hamroquiz2083.netlify.app/" title="Hamro Parivarik Quiz 2083" allow="fullscreen; autoplay; gamepad" onload="this.focus()"></iframe>
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">Family Quiz • २०८३</div>
+  <h1>हाम्रो पारिवारिक क्विज</h1>
+  <p>ज्ञान, रमाइलो र पारिवारिक एकताको एउटा विशेष प्रतियोगिता</p>
+  <button class="primary" onclick="document.getElementById('rules').scrollIntoView({behavior:'smooth'})">क्विजका नियमहरू हेर्नुहोस् ↓</button>
+ </div>
+</header>
+
+<main>
+ <section class="rules-section" id="rules">
+  <h2 class="section-title">क्विजका नियमहरू</h2>
+  <div class="rules-grid">
+   <div class="rule"><span class="rule-num">१</span>सबै राउन्डहरू पालैपालो घडीको दिशामा र घडीको विपरीत दिशामा खेलाइनेछन्।</div>
+   <div class="rule"><span class="rule-num">२</span>आफ्नो टोलीको तर्फबाट प्रश्नको उत्तर दिन टोलीका कप्तानलाई मात्र अनुमति हुनेछ।</div>
+   <div class="rule"><span class="rule-num">३</span>प्रत्येक प्रश्नको उत्तर दिन सामान्य राउन्डहरूमा ३० सेकेन्ड र पहेली तथा IQ राउन्डमा १ मिनेट दिइनेछ।</div>
+   <div class="rule"><span class="rule-num">४</span>क्विज मास्टरले प्रश्न पढिसकेपछि उत्तर दिने समय सुरु हुनेछ।</div>
+   <div class="rule"><span class="rule-num">५</span>तोकिएको समयभित्र उत्तर दिनुपर्नेछ। समय सकिएपछि दिएको उत्तर मान्य हुने छैन।</div>
+   <div class="rule"><span class="rule-num">६</span>कुनै विवाद उत्पन्न भएमा क्विज मास्टरको निर्णय अन्तिम हुनेछ।</div>
+  </div>
+  <div style="text-align:center;margin-top:28px">
+   <button class="primary" onclick="showRounds()">अब राउन्डतर्फ अघि बढौँ →</button>
+  </div>
+ </section>
+
+ <section class="rounds-section hidden" id="rounds">
+  <h2 class="section-title">राउन्डहरू</h2>
+  <div class="round-list" id="roundList"></div>
+ </section>
+
+ <section class="panel hidden" id="roundPanel">
+  <div class="panel-head">
+   <h2 id="roundTitle"></h2>
+   <button class="back-btn" onclick="backToRounds()">← राउन्ड सूची</button>
+  </div>
+  <div id="roundContent"></div>
+ </section>
+</main>
+<footer class="footer">हाम्रो पारिवारिक क्विज • २०८३ कार्तिक २५</footer>
+
+<script>
+const rounds = [
+ {id:"history",name:"नेपालको इतिहास",questions:[
+  ["बालेन्द्र शाह (बालेन) ले प्रधानमन्त्री पदको शपथ कति बजे लिएका थिए?","दिउँसो १२:३४ बजे","12:34 PM"],
+  ["नेपालका अन्तिम राजा को हुन्?","ज्ञानेन्द्र शाह","Gyanendra Shah"],
+  ["नेपालमा सती प्रथाको अन्त्य कसले गरेका थिए?","चन्द्रशमशेर राणा","Chandra Shumsher Rana"],
+  ["नेपालका पहिलो राष्ट्रपति को हुन्?","डा. रामवरण यादव","Dr. Ram Baran Yadav"],
+  ["नेपालकी पहिलो महिला प्रधानमन्त्री को हुन्?","सुशीला कार्की","Sushila Karki"],
+  ["नेपालका पहिलो राणा प्रधानमन्त्री को हुन्?","जङ्गबहादुर राणा","Jung Bahadur Rana"],
+  ["सिंहदरबारमा पहिलो ठूलो आगलागी कुन सालमा भएको थियो?","वि.सं. २०३० असार २५ गते","9 July 1973"],
+  ["वि.सं. २००७ सालको दिल्ली सम्झौतामा कुन तीन पक्ष सहभागी थिए?","राजा त्रिभुवन, राणा सरकार र नेपाली कांग्रेस","King Tribhuvan, Rana Government and Nepali Congress"],
+  ["नेपालको दरबार हत्याकाण्ड कुन सालमा भएको थियो?","वि.सं. २०५८ जेठ १९ गते","1 June 2001"]
+ ]},
+ {id:"geography",name:"नेपालको भूगोल",questions:[
+  ["क्षेत्रफलका आधारमा नेपालको दोस्रो ठूलो जिल्ला कुन हो?","हुम्ला","Humla"],
+  ["नेपालको सबैभन्दा पुरानो राष्ट्रिय निकुञ्ज कुन हो?","चितवन राष्ट्रिय निकुञ्ज","Chitwan National Park"],
+  ["नेपालमा जम्मा कति वटा राष्ट्रिय निकुञ्ज छन्?","१३ वटा","13 national parks"],
+  ["९ वटा जिल्ला भएको प्रदेश कुन हो?","सुदूरपश्चिम प्रदेश","Sudurpashchim Province"],
+  ["नेपालको सबैभन्दा ठूलो मानव निर्मित ताल कुन हो?","इन्द्रसरोवर ताल (कुलेखानी जलाशय)","Indrasarovar Lake (Kulekhani Reservoir)"],
+  ["प्रसिद्ध रारा ताल कुन जिल्लामा अवस्थित छ?","मुगु","Mugu"],
+  ["प्रसिद्ध तिलिचो ताल कुन जिल्लामा अवस्थित छ?","मनाङ","Manang"],
+  ["कोशी प्रदेशको राजधानी कहाँ हो?","विराटनगर","Biratnagar"],
+  ["नेपालको सबैभन्दा होचो स्थान केचनाकवल कुन जिल्लामा अवस्थित छ?","झापा","Jhapa"]
+ ]},
+ {id:"sports",name:"खेलकुद",questions:[
+  ["NPL को पूरा रूप के हो?","नेपाल प्रिमियर लिग","Nepal Premier League"],
+  ["NPL को दोस्रो सिजनको उपाधि कुन टोलीले जितेको थियो?","लुम्बिनी लायन्स","Lumbini Lions"],
+  ["नेपालको राष्ट्रिय क्रिकेट टोलीको T20 अन्तर्राष्ट्रिय कप्तान को हुन्?","दीपेन्द्र सिंह ऐरी","Dipendra Singh Airee"],
+  ["क्रिकेट खेलमा ६ ओभरमा जम्मा कति वटा वैध बल हुन्छन्?","३६ वटा","36 legal balls"],
+  ["नेपालको राष्ट्रिय खेल कुन हो?","भलिबल","Volleyball"],
+  ["तासको आविष्कार कुन देशमा भएको मानिन्छ?","चीन","China"],
+  ["भलिबल खेलमा एउटा टोलीबाट मैदानमा एकैपटक कति जना खेलाडी खेल्छन्?","६ जना","6 players"],
+  ["IPL मा दिल्ली डेयरडेभिल्सबाट ३ खेलमा ५ विकेट लिने नेपाली खेलाडी को हुन्?","सन्दीप लामिछाने","Sandeep Lamichhane"],
+  ["२ सेट तासमा जम्मा कति वटा फेस कार्ड हुन्छन्?","२४ वटा","24 face cards"]
+ ]},
+ {id:"puzzle",name:"पहेली तथा IQ",questions:[
+  ["एउटा हवाईजहाज दुर्घटनामा पर्‍यो। त्यस दुर्घटनामा बाँचेका व्यक्तिलाई कहाँ गाड्नुपर्छ?","कतै पनि गाड्नु पर्दैन","Nowhere"],
+  ["१ देखि १० सम्मका सबै प्राकृतिक संख्याहरूको योगफल कति हुन्छ?","५५","55"],
+  ["१ देखि १०० सम्म लेख्दा अङ्क १ कति पटक आउँछ?","२१ पटक","21 times"],
+  ["२०० बाट १ कति पटक घटाउन सकिन्छ?","एक पटक मात्र","Only once"],
+  ["यदि ZEBRA = AVYIZ हो भने TIGER लाई कसरी लेखिन्छ?","GRTVI","GRTVI"],
+  ["यदि PEN = ३५ हो भने TEN = कति हुन्छ?","३९","39"],
+  ["३, ९, ८१, ... पछि कुन संख्या आउँछ?","६५६१","6561"],
+  ["यदि CODE = DPEF हो भने WIFI लाई कसरी लेखिन्छ?","XJGJ","XJGJ"],
+  ["४, ७, १२, १९, ... पछि कुन संख्या आउँछ?","२८","28"]
+ ]},
+ {id:"gau",name:"गाउँखाने कथा",questions:[
+  ["जति धोए पनि कहिल्यै सफा नहुने के हो?","पानी","Water"],
+  ["मसँग सहर छन् तर घर छैनन्, नदी छन् तर पानी छैन, जङ्गल छ तर रूख छैनन्। म के हुँ?","नक्सा","Map"],
+  ["सानासाना घरभित्र केटाकेटी बस्छन्, टाउकोमा सबैले कालो फेटा बाँध्छन्। भन त, म के हुँ?","सलाईका काँटी","Matchsticks"],
+  ["रोगको जरा भए पनि ओठभित्र राख्छन्, रस तीतो भए पनि मिठो मानेर खान्छन्। के हो?","सुर्ती","Chewing tobacco"],
+  ["एउटा भाइ नाच्ने, पाँच भाइ हेर्ने, चार भाइ लुक्ने। के हो?","सुर्ती मड्येको","Chewed tobacco"],
+  ["झोलामा अटाउने, ढोकामा नअटाउने के हो?","छाता","Umbrella"],
+  ["फाल्ने भए फालिहाल, नत्र झुन्डिएर मर्छु। के हो?","सिँगान","Nasal mucus"],
+  ["धेरै माथि उड्ने गर्छु, चरा होइन; लामो पुच्छर छ, सर्प होइन। म के हुँ?","चङ्गा","Kite"],
+  ["घरतिर जाँदा वनतिर मुख, वनतिर जाँदा घरतिर मुख। के हो?","बन्चरो","Axe"]
+ ]},
+ {id:"surprise",name:"सरप्राइज राउन्ड",special:"surprise"},
+ {id:"buzzer",name:"बजर राउन्ड",special:"buzzer"},
+ {id:"rapid",name:"र्‍यापिड फायर",special:"rapid"}
+];
+
+const surpriseSets=[
+ {id:"diamond",name:"डायमण्ड सेट",klass:"diamond",points:"सही +४० अंक | गलत −२० अंक",questions:[
+  ["नेपालको राष्ट्रिय फूल कुन हो?","लालीगुराँस","Rhododendron"],
+  ["नेपालको राष्ट्रिय जनावर कुन हो?","गाई","Cow"],
+  ["एक हप्तामा कति दिन हुन्छन्?","७ दिन","7 days"],
+  ["नेपालको राष्ट्रिय पक्षी कुन हो?","डाँफे","Danphe (Himalayan Monal)"]
+ ]},
+ {id:"silver",name:"सिल्भर सेट",klass:"silver",points:"सही +३० अंक | गलत −१५ अंक",questions:[
+  ["बागमती प्रदेशको राजधानी कहाँ हो?","हेटौँडा","Hetauda"],
+  ["नेपालको सबैभन्दा ठूलो प्राकृतिक ताल कुन हो?","रारा ताल","Rara Lake"],
+  ["नेपालको राष्ट्रिय झण्डामा कति रङ छन्?","३ रङ: सिम्रिक रातो, गाढा नीलो र सेतो","3 colours: crimson red, deep blue and white"],
+  ["क्रिकेटमा LBW को पूरा रूप के हो?","लेग बिफोर विकेट","Leg Before Wicket"]
+ ]},
+ {id:"bronze",name:"ब्रोन्ज सेट",klass:"bronze",points:"सही +२० अंक | गलत −१० अंक",questions:[
+  ["राम १० किलोमिटर उत्तरतर्फ हिँड्छन्। त्यसपछि दायाँ मोडिएर ६ किलोमिटर हिँड्छन् र फेरि दायाँ मोडिएर १० किलोमिटर हिँड्छन् भने उनी सुरुको स्थानबाट कुन दिशामा र कति टाढा छन्?","पूर्वतर्फ ६ किलोमिटर","6 km East"],
+  ["३, ६, ११, १८, २७, ... पछि कुन संख्या आउँछ?","३८","38"],
+  ["नेपालको पहिलो जलविद्युत् आयोजना कुन हो?","फर्पिङ जलविद्युत् आयोजना (चन्द्रज्योति)","Pharping Hydropower Plant (Chandrajyoti)"],
+  ["३, ८, १५, २४, ३५, ... पछि कुन संख्या आउँछ?","४८","48"]
+ ]}
+];
+
+const rapidSets=[
+ {name:"सेट १",questions:[
+  ["अधिवर्षमा कति दिन हुन्छन्?","३६६ दिन","366 days"],
+  ["लुम्बिनी कुन जिल्लामा अवस्थित छ?","रुपन्देही","Rupandehi"],
+  ["मानव शरीरको कुन अङ्गले रगत पम्प गर्छ?","मुटु","Heart"],
+  ["नेपालको बाल हेल्पलाइन नम्बर कति हो?","१०९८","1098"],
+  ["पाउरोटी बनाउन प्रयोग हुने मुख्य सामग्री के हो?","पिठो","Flour"]
+ ]},
+ {name:"सेट २",questions:[
+  ["त्रिभुजका कति वटा भुजा हुन्छन्?","३ वटा","3 sides"],
+  ["नेपालमा अवस्थित सबैभन्दा अग्लो हिमाल कुन हो?","सगरमाथा","Mount Everest"],
+  ["कुन ग्रहलाई रातो ग्रह भनिन्छ?","मङ्गल ग्रह","Mars"],
+  ["नेपाल ट्राफिक प्रहरीको आपतकालीन नम्बर कति हो?","१०३","103"],
+  ["सुन्तलामा मुख्य रूपमा कुन भिटामिन पाइन्छ?","भिटामिन सी","Vitamin C"]
+ ]},
+ {name:"सेट ३",questions:[
+  ["विश्वको सबैभन्दा ठूलो महासागर कुन हो?","प्रशान्त महासागर","Pacific Ocean"],
+  ["कुन चाडलाई रङहरूको पर्व भनिन्छ?","होली","Holi"],
+  ["वयस्क मानिसको शरीरमा जम्मा कति वटा हड्डी हुन्छन्?","२०६ वटा","206 bones"],
+  ["नेपाल प्रहरीको आपतकालीन नम्बर कति हो?","१००","100"],
+  ["मौरीले फूलबाट के सङ्कलन गर्छ?","फूलको रस","Nectar"]
+ ]},
+ {name:"सेट ४",questions:[
+  ["हाम्रो सौर्यमण्डलको सबैभन्दा ठूलो ग्रह कुन हो?","बृहस्पति","Jupiter"],
+  ["कुन सहरलाई मन्दिरहरूको सहर भनिन्छ?","काठमाडौं","Kathmandu"],
+  ["H₂O लाई सामान्यतया के भनिन्छ?","पानी","Water"],
+  ["नेपालमा एम्बुलेन्सको आपतकालीन नम्बर कति हो?","१०२","102"],
+  ["सबैभन्दा लामो घाँटी भएको जनावर कुन हो?","जिराफ","Giraffe"]
+ ]},
+ {name:"सेट ५",questions:[
+  ["एक वर्षमा कति महिना हुन्छन्?","१२ महिना","12 months"],
+  ["नेपालको सरकारी कामकाजको भाषा कुन हो?","नेपाली","Nepali"],
+  ["माटोबाट पानी सोस्ने बिरुवाको भाग कुन हो?","जरा","Root"],
+  ["नेपालमा दमकलको आपतकालीन नम्बर कति हो?","१०१","101"],
+  ["चकलेट बनाउन प्रयोग हुने मुख्य सामग्री के हो?","कोको","Cocoa"]
+ ]}
+];
+
+
+const buzzerQuestions=[
+ {question:"प्रसिद्ध भाषण दिइरहेका प्रसिद्ध राजनीतिज्ञ को हुन्?",answer:"बी.पी. कोइराला",english:"B. P. Koirala",media:`<div class="buzzer-media"><p class="media-caption">🎧 अडियो सुन्नुहोस्</p><audio controls preload="metadata" src="media/audio1.mp3"></audio></div>`},
+ {question:"NPL सिजन १ को फाइनल खेलमा जनकपुर बोल्ट्सको कप्तान को थिए?",answer:"आसिफ शेख",english:"Asif Sheikh",media:`<div class="buzzer-media"><p class="media-caption">▶️ भिडियो हेर्नुहोस्</p><video controls playsinline preload="metadata" src="media/video1.mp4"></video></div>`},
+ {question:"दिइएको अडियोमा गायक को हुन्?",answer:"नारायण गोपाल",english:"Narayan Gopal",media:`<div class="buzzer-media"><p class="media-caption">🎧 अडियो सुन्नुहोस्</p><audio controls preload="metadata" src="media/audio2.mp3"></audio></div>`},
+ {question:"दिइएको तस्बिरमा देखिएको मन्दिरको नाम के हो?",answer:"जानकी मन्दिर",english:"Janaki Temple",media:`<div class="buzzer-media"><p class="media-caption">🖼️ तस्बिर हेर्नुहोस्</p><img src="media/image1.jpg" alt="जानकी मन्दिर, जनकपुरधाम"></div>`}
+];
+function renderBuzzerGrid(){
+ const c=document.getElementById("roundContent");
+ c.innerHTML='<div class="number-grid" id="buzzerGrid"></div><p class="notice">चारवटा प्रश्न अडियो, भिडियो र तस्बिरमा आधारित छन्। सोधिसकेको प्रश्नको नम्बर हट्नेछ।</p><p class="notice">प्रत्येक प्रश्नमा पहिले बजर थिच्ने टोलीले उत्तर दिनेछ।</p>';
+ const grid=document.getElementById("buzzerGrid");
+ if(!askedQuestions.buzzer) askedQuestions.buzzer=new Set();
+ buzzerQuestions.forEach((q,i)=>{
+  if(askedQuestions.buzzer.has(i)) return;
+  const b=document.createElement("button");b.className="number-btn";b.textContent=i+1;
+  b.onclick=()=>{askedQuestions.buzzer.add(i);renderBuzzerQuestion(i);};
+  grid.appendChild(b);
+ });
+ if(grid.children.length===0) c.querySelector(".notice").textContent="बजर राउन्डका सबै प्रश्न सोधिसकिएका छन्।";
+}
+function renderBuzzerQuestion(index){
+ const q=buzzerQuestions[index],c=document.getElementById("roundContent");
+ c.innerHTML=`<div class="question-card buzzer-card">
+  <div class="q-label">बजर प्रश्न ${index+1} / ४</div>
+  <div id="buzzerMediaStage">${q.media}</div>
+  <button class="secondary" id="showBuzzerQuestion" onclick="showBuzzerQuestionText(${index})">Show Question</button>
+  <div id="buzzerQuestionStage" class="hidden">
+   <div class="question-text">${q.question}</div>
+   <button class="secondary" id="answerToggle" onclick="revealAnswer()">Check the answer?</button>
+   <div class="answer-box hidden" id="answerBox"><strong>${q.answer}</strong><br><span class="english">(${q.english})</span></div>
+  </div>
+  <div class="action-row"><button class="next-btn" onclick="renderBuzzerGrid()">अर्को प्रश्न छनोट गर्नुहोस् →</button></div>
+ </div>`;
+ attachBuzzerFullscreenControls();
+}
+function showBuzzerQuestionText(index){
+ const stage=document.getElementById("buzzerQuestionStage");
+ if(stage) stage.classList.remove("hidden");
+ const button=document.getElementById("showBuzzerQuestion");
+ if(button) button.classList.add("hidden");
+}
+function attachBuzzerFullscreenControls(){
+ const media=document.querySelector("#buzzerMediaStage video");
+ if(media){
+  media.removeAttribute("playsinline");
+  media.setAttribute("controlsList","nodownload");
+  media.addEventListener("click",()=>{ if(media.requestFullscreen) media.requestFullscreen().catch(()=>{}); });
+  const fs=document.createElement("button"); fs.className="secondary media-fullscreen-btn"; fs.textContent="⛶ Full Screen Video";
+  fs.onclick=()=>{ if(media.requestFullscreen) media.requestFullscreen().catch(()=>{}); else if(media.webkitEnterFullscreen) media.webkitEnterFullscreen(); };
+  media.parentElement.appendChild(fs);
+ }
+ const photo=document.querySelector("#buzzerMediaStage img");
+ if(photo){
+  photo.tabIndex=0; photo.setAttribute("role","button"); photo.setAttribute("aria-label","Open photo full screen");
+  photo.addEventListener("click",openBuzzerPhotoFullscreen);
+  const fs=document.createElement("button"); fs.className="secondary media-fullscreen-btn"; fs.textContent="⛶ Full Screen Photo"; fs.onclick=openBuzzerPhotoFullscreen;
+  photo.parentElement.appendChild(fs);
+ }
+}
+function openBuzzerPhotoFullscreen(){
+ const photo=document.querySelector("#buzzerMediaStage img"); if(!photo) return;
+ let overlay=document.getElementById("buzzerPhotoOverlay");
+ if(!overlay){ overlay=document.createElement("div"); overlay.id="buzzerPhotoOverlay"; overlay.className="buzzer-photo-overlay"; overlay.innerHTML='<button class="photo-close" aria-label="Close full screen photo">✕</button><img alt="जानकी मन्दिर">'; document.body.appendChild(overlay); overlay.addEventListener("click",e=>{if(e.target===overlay||e.target.classList.contains("photo-close")) overlay.classList.remove("open");}); }
+ overlay.querySelector("img").src=photo.src; overlay.classList.add("open");
+}
+
+let activeRound=null;
+// Track questions already opened so their numbers disappear from the grid.
+const askedQuestions={};
+const roundList=document.getElementById("roundList");
+function showRounds(){
+ document.getElementById("rules").classList.add("hidden");
+ document.getElementById("rounds").classList.remove("hidden");
+ document.getElementById("rounds").scrollIntoView({behavior:"smooth"});
+}
+rounds.forEach((r,i)=>{
+ const b=document.createElement("button");b.className="round-card";
+ b.innerHTML=`<span class="round-index">${i+1}</span><span>${r.name}</span>`;
+ b.onclick=()=>openRound(r.id);roundList.appendChild(b);
+});
+function openRound(id){
+ activeRound=rounds.find(r=>r.id===id);
+ document.getElementById("rounds").classList.add("hidden");
+ const panel=document.getElementById("roundPanel");panel.classList.remove("hidden");
+ const title=document.getElementById("roundTitle");
+ if(id==="surprise"){title.textContent="सरप्राइज राउन्ड";renderSurpriseReveal();}
+ else if(id==="buzzer"){title.textContent="बजर राउन्ड";renderBuzzerGrid();}
+ else if(id==="rapid"){title.textContent="र्‍यापिड फायर";renderRapidSets();}
+ else {title.textContent=activeRound.name;renderNumberGrid(activeRound.questions,"normal");}
+ panel.scrollIntoView({behavior:"smooth"});
+}
+function backToRounds(){
+ document.getElementById("roundPanel").classList.add("hidden");
+ document.getElementById("rounds").classList.remove("hidden");
+ document.getElementById("rounds").scrollIntoView({behavior:"smooth"});
+}
+function renderNumberGrid(questions,mode,setId){
+ const c=document.getElementById("roundContent");
+ c.innerHTML='<div class="number-grid"></div><p class="notice">प्रश्न हेर्न नम्बरमा क्लिक गर्नुहोस्। सोधिसकेको प्रश्नको नम्बर हट्नेछ।</p>';
+ const grid=c.querySelector(".number-grid");
+ const gridKey=mode==="surprise" ? "surprise-"+setId : "normal-"+activeRound.id;
+ if(!askedQuestions[gridKey]) askedQuestions[gridKey]=new Set();
+ questions.forEach((q,i)=>{
+  if(askedQuestions[gridKey].has(i)) return;
+  const b=document.createElement("button");b.className="number-btn";b.textContent=i+1;
+  b.onclick=()=>{
+   askedQuestions[gridKey].add(i);
+   renderQuestion(q,i,mode,setId);
+  };
+  grid.appendChild(b);
+ });
+ if(grid.children.length===0){
+  c.querySelector(".notice").textContent="यस राउन्डका सबै प्रश्न सोधिसकिएका छन्।";
+ }
+ if(mode==="surprise"){
+  const back=document.createElement("button");
+  back.className="secondary";
+  back.style.marginTop="14px";
+  back.textContent="← सेट छनोटमा फर्कनुहोस्";
+  back.onclick=()=>renderSurpriseSetChooser();
+  c.appendChild(back);
+ }
+}
+function renderQuestion(q,index,mode,setId){
+ const c=document.getElementById("roundContent");
+ c.innerHTML=`<div class="question-card">
+  <div class="q-label">प्रश्न ${index+1}</div>
+  <div class="question-text">${q[0]}</div>
+  <button class="secondary" id="answerToggle" onclick="revealAnswer()">Check the answer?</button>
+  <div class="answer-box hidden" id="answerBox"><strong>${q[1]}</strong><br><span class="english">(${q[2]})</span></div>
+  <div class="action-row"><button class="next-btn" onclick="returnFromQuestion('${mode}','${setId||""}')">अर्को →</button></div>
+ </div>`;
+}
+function revealAnswer(){
+ document.getElementById("answerBox").classList.remove("hidden");
+ document.getElementById("answerToggle").classList.add("hidden");
+}
+function returnFromQuestion(mode,setId){
+ if(mode==="normal")renderNumberGrid(activeRound.questions,"normal");
+ if(mode==="surprise"){
+  const set=surpriseSets.find(s=>s.id===setId);renderNumberGrid(set.questions,"surprise",setId);
+ }
+ if(mode==="rapid")renderRapidSets();
+ document.getElementById("roundPanel").scrollIntoView({behavior:"smooth"});
+}
+function renderSurpriseReveal(){
+ document.getElementById("roundContent").innerHTML=`<div class="reveal-card">
+  <h2>सरप्राइज राउन्ड</h2><p>तयार हुनुहुन्छ? नाम खोल्न तल क्लिक गर्नुहोस्।</p>
+  <button class="secondary" onclick="revealGambling()">नाम खुलाउनुहोस्</button>
+  <div id="gamblingReveal" class="hidden"><h2 style="margin-top:20px">Gambling Round</h2><p>तलबाट एउटा सेट छान्नुहोस्।</p><div class="set-grid" id="surpriseSetGrid"></div></div>
+ </div>`;
+}
+function revealGambling(){
+ document.getElementById("gamblingReveal").classList.remove("hidden");
+ renderSurpriseSetChooser();
+}
+function renderSurpriseSetChooser(){
+ document.getElementById("roundTitle").textContent="Gambling Round";
+ document.getElementById("roundContent").innerHTML='<div class="reveal-card"><h2>Gambling Round</h2><p>तलबाट एउटा सेट छान्नुहोस्।</p><div class="set-grid" id="surpriseSetGrid"></div></div>';
+ const grid=document.getElementById("surpriseSetGrid");
+ surpriseSets.forEach(s=>{
+  const card=document.createElement("div");card.className="set-card "+s.klass;
+  card.innerHTML=`<h3>${s.name}</h3><p>${s.points}</p><button>सेट खोल्नुहोस्</button>`;
+  card.querySelector("button").onclick=()=>{document.getElementById("roundTitle").textContent="Gambling Round – "+s.name;renderNumberGrid(s.questions,"surprise",s.id);};
+  grid.appendChild(card);
+ });
+}
+function renderRapidSets(){
+ document.getElementById("roundContent").innerHTML='<div class="set-grid" id="rapidSetGrid"></div><p class="notice">५ सेट × ५ प्रश्न = २५ प्रश्न। प्रत्येक टोलीका लागि १ मिनेट र अधिकतम ५० अंक। सही उत्तर +१० अंक, गलत उत्तर ० अंक।</p>';
+ const grid=document.getElementById("rapidSetGrid");
+ rapidSets.forEach((s,i)=>{
+  const card=document.createElement("div");card.className="set-card";
+  card.innerHTML=`<h3>${s.name}</h3><p>५ प्रश्न • १ मिनेट</p><button>सेट खोल्नुहोस्</button>`;
+  card.querySelector("button").onclick=()=>showRapidSet(i);grid.appendChild(card);
+ });
+}
+function showRapidSet(i){
+ const s=rapidSets[i],c=document.getElementById("roundContent");
+ c.innerHTML=`<div class="question-card"><h3>${s.name} – ५ प्रश्न</h3><div id="rapidQuestions"></div>
+ <button class="secondary" id="rapidAnswerBtn" onclick="document.getElementById('rapidAnswers').classList.remove('hidden');this.classList.add('hidden')">सबै उत्तर देखाउनुहोस्</button>
+ <div id="rapidAnswers" class="answer-box hidden"></div>
+ <div class="action-row"><button class="next-btn" onclick="renderRapidSets()">अर्को →</button></div></div>`;
+ const qbox=document.getElementById("rapidQuestions"),abox=document.getElementById("rapidAnswers");
+ s.questions.forEach((q,j)=>{
+  const item=document.createElement("div");item.className="rapid-item";
+  item.innerHTML=`<strong>${j+1}. ${q[0]}</strong>`;
+  qbox.appendChild(item);
+  const ans=document.createElement("div");ans.className="rapid-item";
+  ans.innerHTML=`<strong>${j+1}. ${q[1]}</strong><span class="english">(${q[2]})</span>`;
+  abox.appendChild(ans);
+ });
+}
+
+let soundEnabled=true;
+let quizAudioContext=null;
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ const button=document.getElementById("soundToggle");
+ button.textContent=soundEnabled?"🔊 Sound: On":"🔇 Sound: Off";
+ if(soundEnabled) playQuizSound("success");
+}
+function playQuizSound(kind="tap"){
+ if(!soundEnabled) return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx) return;
+  if(!quizAudioContext) quizAudioContext=new AudioCtx();
+  if(quizAudioContext.state==="suspended") quizAudioContext.resume();
+  const ctx=quizAudioContext,now=ctx.currentTime;
+  const notes=kind==="success"?[660,880,1100]:kind==="select"?[520,660]:[420];
+  notes.forEach((freq,i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type=kind==="tap"?"sine":"triangle";
+   osc.frequency.setValueAtTime(freq,now+i*.075);
+   gain.gain.setValueAtTime(.0001,now+i*.075);
+   gain.gain.exponentialRampToValueAtTime(kind==="tap"?.045:.055,now+i*.075+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.13);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(now+i*.075);osc.stop(now+i*.075+.15);
+  });
+ }catch(e){}
+}
+document.addEventListener("click",function(event){
+ const button=event.target.closest("button");
+ if(!button||button.id==="soundToggle") return;
+ if(button.id==="answerToggle"||button.id==="rapidAnswerBtn") playQuizSound("success");
+ else if(button.classList.contains("number-btn")||button.textContent.includes("सेट खोल्नुहोस्")) playQuizSound("select");
+ else playQuizSound("tap");
+});
+</script>
 </body>
 </html>
