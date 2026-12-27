@@ -1,3 +1,0 @@
-My New Project
-One or two lines about it.
-https://example.netlify.app/
