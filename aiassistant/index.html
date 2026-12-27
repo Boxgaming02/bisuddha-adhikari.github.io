@@ -73,18 +73,91 @@ const KB = [
  [["active","passive","voice","वाच्य"], "Active: Ram writes a letter.\nPassive: A letter is written by Ram.", "Active: Ram writes a letter.\nPassive: A letter is written by Ram.\nPassive मा कर्म अगाडि आउँछ र क्रिया be + past participle हुन्छ।"],
  [["their","there","they’re","theyre"], "Their: belonging to them. There: that place. They’re: they are.", "Their: उनीहरूको। There: त्यहाँ। They’re: they are।"]
 ];
-const QUIZ = [ // question, Nepali, options, Nepali options, correct index
- ["What is the family quiz called?", "पारिवारिक क्विजको नाम के हो?", ["Hamro Parivarik Quiz", "Manasalu Quiz", "FECA Quiz"], ["हाम्रो पारिवारिक क्विज", "मनास्लु क्विज", "FECA क्विज"], 0],
- ["Which year (B.S.) is in its name?", "यसको नाममा कुन साल (वि.सं.) छ?", ["2081", "2082", "2083"], ["२०८१", "२०८२", "२०८३"], 2],
- ["How many teams does the live scoreboard show?", "लाइभ स्कोरबोर्डमा कति टोली देखिन्छन्?", ["2", "4", "6"], ["२", "४", "६"], 1],
- ["Who may answer for a team?", "टोलीबाट कसले उत्तर दिन पाउँछ?", ["Any member", "The captain", "The quiz master"], ["जुनसुकै सदस्य", "कप्तान", "क्विज मास्टर"], 1],
- ["How much time is given in normal rounds?", "सामान्य राउन्डमा कति समय दिइन्छ?", ["15 seconds", "30 seconds", "1 minute"], ["१५ सेकेन्ड", "३० सेकेन्ड", "१ मिनेट"], 1],
- ["How much time is given in the puzzle and IQ round?", "पहेली तथा IQ राउन्डमा कति समय दिइन्छ?", ["30 seconds", "1 minute", "2 minutes"], ["३० सेकेन्ड", "१ मिनेट", "२ मिनेट"], 1],
- ["When does the answer time start?", "उत्तर दिने समय कहिले सुरु हुन्छ?", ["After the question is read", "Before the question is read", "When the captain stands"], ["प्रश्न पढिसकेपछि", "प्रश्न पढ्नुअघि", "कप्तान उठेपछि"], 0],
- ["Is an answer given after time is up accepted?", "समय सकिएपछिको उत्तर मान्य हुन्छ?", ["Yes", "No", "Only for half marks"], ["हुन्छ", "हुँदैन", "आधा अंक मात्र"], 1],
- ["Who makes the final decision in a dispute?", "विवादमा अन्तिम निर्णय कसको हुन्छ?", ["Team captain", "Audience", "Quiz master"], ["टोली कप्तान", "दर्शक", "क्विज मास्टर"], 2],
- ["In which directions are the rounds played?", "राउन्डहरू कुन दिशामा खेलाइन्छन्?", ["Clockwise only", "Anticlockwise only", "Both, in turn"], ["घडीको दिशामा मात्र", "घडीको विपरीत मात्र", "पालैपालो दुवै"], 2]
-];
+// All questions from Hamro Parivarik Quiz 2083: question|Nepali answer|English answer
+const QUIZ = `बालेन्द्र शाह (बालेन) ले प्रधानमन्त्री पदको शपथ कति बजे लिएका थिए?|दिउँसो १२:३४ बजे|12:34 PM
+नेपालका अन्तिम राजा को हुन्?|ज्ञानेन्द्र शाह|Gyanendra Shah
+नेपालमा सती प्रथाको अन्त्य कसले गरेका थिए?|चन्द्रशमशेर राणा|Chandra Shumsher Rana
+नेपालका पहिलो राष्ट्रपति को हुन्?|डा. रामवरण यादव|Dr. Ram Baran Yadav
+नेपालकी पहिलो महिला प्रधानमन्त्री को हुन्?|सुशीला कार्की|Sushila Karki
+नेपालका पहिलो राणा प्रधानमन्त्री को हुन्?|जङ्गबहादुर राणा|Jung Bahadur Rana
+सिंहदरबारमा पहिलो ठूलो आगलागी कुन सालमा भएको थियो?|वि.सं. २०३० असार २५ गते|9 July 1973
+वि.सं. २००७ सालको दिल्ली सम्झौतामा कुन तीन पक्ष सहभागी थिए?|राजा त्रिभुवन, राणा सरकार र नेपाली कांग्रेस|King Tribhuvan, Rana Government and Nepali Congress
+नेपालको दरबार हत्याकाण्ड कुन सालमा भएको थियो?|वि.सं. २०५८ जेठ १९ गते|1 June 2001
+क्षेत्रफलका आधारमा नेपालको दोस्रो ठूलो जिल्ला कुन हो?|हुम्ला|Humla
+नेपालको सबैभन्दा पुरानो राष्ट्रिय निकुञ्ज कुन हो?|चितवन राष्ट्रिय निकुञ्ज|Chitwan National Park
+नेपालमा जम्मा कति वटा राष्ट्रिय निकुञ्ज छन्?|१३ वटा|13 national parks
+९ वटा जिल्ला भएको प्रदेश कुन हो?|सुदूरपश्चिम प्रदेश|Sudurpashchim Province
+नेपालको सबैभन्दा ठूलो मानव निर्मित ताल कुन हो?|इन्द्रसरोवर ताल (कुलेखानी जलाशय)|Indrasarovar Lake (Kulekhani Reservoir)
+प्रसिद्ध रारा ताल कुन जिल्लामा अवस्थित छ?|मुगु|Mugu
+प्रसिद्ध तिलिचो ताल कुन जिल्लामा अवस्थित छ?|मनाङ|Manang
+कोशी प्रदेशको राजधानी कहाँ हो?|विराटनगर|Biratnagar
+नेपालको सबैभन्दा होचो स्थान केचनाकवल कुन जिल्लामा अवस्थित छ?|झापा|Jhapa
+NPL को पूरा रूप के हो?|नेपाल प्रिमियर लिग|Nepal Premier League
+NPL को दोस्रो सिजनको उपाधि कुन टोलीले जितेको थियो?|लुम्बिनी लायन्स|Lumbini Lions
+नेपालको राष्ट्रिय क्रिकेट टोलीको T20 अन्तर्राष्ट्रिय कप्तान को हुन्?|दीपेन्द्र सिंह ऐरी|Dipendra Singh Airee
+क्रिकेट खेलमा ६ ओभरमा जम्मा कति वटा वैध बल हुन्छन्?|३६ वटा|36 legal balls
+नेपालको राष्ट्रिय खेल कुन हो?|भलिबल|Volleyball
+तासको आविष्कार कुन देशमा भएको मानिन्छ?|चीन|China
+भलिबल खेलमा एउटा टोलीबाट मैदानमा एकैपटक कति जना खेलाडी खेल्छन्?|६ जना|6 players
+IPL मा दिल्ली डेयरडेभिल्सबाट ३ खेलमा ५ विकेट लिने नेपाली खेलाडी को हुन्?|सन्दीप लामिछाने|Sandeep Lamichhane
+२ सेट तासमा जम्मा कति वटा फेस कार्ड हुन्छन्?|२४ वटा|24 face cards
+एउटा हवाईजहाज दुर्घटनामा पर्‍यो। त्यस दुर्घटनामा बाँचेका व्यक्तिलाई कहाँ गाड्नुपर्छ?|कतै पनि गाड्नु पर्दैन|Nowhere
+१ देखि १० सम्मका सबै प्राकृतिक संख्याहरूको योगफल कति हुन्छ?|५५|55
+१ देखि १०० सम्म लेख्दा अङ्क १ कति पटक आउँछ?|२१ पटक|21 times
+२०० बाट १ कति पटक घटाउन सकिन्छ?|एक पटक मात्र|Only once
+यदि ZEBRA = AVYIZ हो भने TIGER लाई कसरी लेखिन्छ?|GRTVI|GRTVI
+यदि PEN = ३५ हो भने TEN = कति हुन्छ?|३९|39
+३, ९, ८१, ... पछि कुन संख्या आउँछ?|६५६१|6561
+यदि CODE = DPEF हो भने WIFI लाई कसरी लेखिन्छ?|XJGJ|XJGJ
+४, ७, १२, १९, ... पछि कुन संख्या आउँछ?|२८|28
+जति धोए पनि कहिल्यै सफा नहुने के हो?|पानी|Water
+मसँग सहर छन् तर घर छैनन्, नदी छन् तर पानी छैन, जङ्गल छ तर रूख छैनन्। म के हुँ?|नक्सा|Map
+सानासाना घरभित्र केटाकेटी बस्छन्, टाउकोमा सबैले कालो फेटा बाँध्छन्। भन त, म के हुँ?|सलाईका काँटी|Matchsticks
+रोगको जरा भए पनि ओठभित्र राख्छन्, रस तीतो भए पनि मिठो मानेर खान्छन्। के हो?|सुर्ती|Chewing tobacco
+एउटा भाइ नाच्ने, पाँच भाइ हेर्ने, चार भाइ लुक्ने। के हो?|सुर्ती मड्येको|Chewed tobacco
+झोलामा अटाउने, ढोकामा नअटाउने के हो?|छाता|Umbrella
+फाल्ने भए फालिहाल, नत्र झुन्डिएर मर्छु। के हो?|सिँगान|Nasal mucus
+धेरै माथि उड्ने गर्छु, चरा होइन; लामो पुच्छर छ, सर्प होइन। म के हुँ?|चङ्गा|Kite
+घरतिर जाँदा वनतिर मुख, वनतिर जाँदा घरतिर मुख। के हो?|बन्चरो|Axe
+नेपालको राष्ट्रिय फूल कुन हो?|लालीगुराँस|Rhododendron
+नेपालको राष्ट्रिय जनावर कुन हो?|गाई|Cow
+एक हप्तामा कति दिन हुन्छन्?|७ दिन|7 days
+नेपालको राष्ट्रिय पक्षी कुन हो?|डाँफे|Danphe (Himalayan Monal)
+बागमती प्रदेशको राजधानी कहाँ हो?|हेटौँडा|Hetauda
+नेपालको सबैभन्दा ठूलो प्राकृतिक ताल कुन हो?|रारा ताल|Rara Lake
+नेपालको राष्ट्रिय झण्डामा कति रङ छन्?|३ रङ: सिम्रिक रातो, गाढा नीलो र सेतो|3 colours: crimson, deep blue and white
+क्रिकेटमा LBW को पूरा रूप के हो?|लेग बिफोर विकेट|Leg Before Wicket
+राम १० किलोमिटर उत्तरतर्फ हिँड्छन्। त्यसपछि दायाँ मोडिएर ६ किलोमिटर हिँड्छन् र फेरि दायाँ मोडिएर १० किलोमिटर हिँड्छन् भने उनी सुरुको स्थानबाट कुन दिशामा र कति टाढा छन्?|पूर्वतर्फ ६ किलोमिटर|6 km East
+३, ६, ११, १८, २७, ... पछि कुन संख्या आउँछ?|३८|38
+नेपालको पहिलो जलविद्युत् आयोजना कुन हो?|फर्पिङ जलविद्युत् आयोजना (चन्द्रज्योति)|Pharping Hydropower Plant (Chandrajyoti)
+३, ८, १५, २४, ३५, ... पछि कुन संख्या आउँछ?|४८|48
+अधिवर्षमा कति दिन हुन्छन्?|३६६ दिन|366 days
+लुम्बिनी कुन जिल्लामा अवस्थित छ?|रुपन्देही|Rupandehi
+मानव शरीरको कुन अङ्गले रगत पम्प गर्छ?|मुटु|Heart
+नेपालको बाल हेल्पलाइन नम्बर कति हो?|१०९८|1098
+पाउरोटी बनाउन प्रयोग हुने मुख्य सामग्री के हो?|पिठो|Flour
+त्रिभुजका कति वटा भुजा हुन्छन्?|३ वटा|3 sides
+नेपालमा अवस्थित सबैभन्दा अग्लो हिमाल कुन हो?|सगरमाथा|Mount Everest
+कुन ग्रहलाई रातो ग्रह भनिन्छ?|मङ्गल ग्रह|Mars
+नेपाल ट्राफिक प्रहरीको आपतकालीन नम्बर कति हो?|१०३|103
+सुन्तलामा मुख्य रूपमा कुन भिटामिन पाइन्छ?|भिटामिन सी|Vitamin C
+विश्वको सबैभन्दा ठूलो महासागर कुन हो?|प्रशान्त महासागर|Pacific Ocean
+कुन चाडलाई रङहरूको पर्व भनिन्छ?|होली|Holi
+वयस्क मानिसको शरीरमा जम्मा कति वटा हड्डी हुन्छन्?|२०६ वटा|206 bones
+नेपाल प्रहरीको आपतकालीन नम्बर कति हो?|१००|100
+मौरीले फूलबाट के सङ्कलन गर्छ?|फूलको रस|Nectar
+हाम्रो सौर्यमण्डलको सबैभन्दा ठूलो ग्रह कुन हो?|बृहस्पति|Jupiter
+कुन सहरलाई मन्दिरहरूको सहर भनिन्छ?|काठमाडौँ|Kathmandu
+H₂O लाई सामान्यतया के भनिन्छ?|पानी|Water
+नेपालमा एम्बुलेन्सको आपतकालीन नम्बर कति हो?|१०२|102
+सबैभन्दा लामो घाँटी भएको जनावर कुन हो?|जिराफ|Giraffe
+एक वर्षमा कति महिना हुन्छन्?|१२ महिना|12 months
+नेपालको सरकारी कामकाजको भाषा कुन हो?|नेपाली|Nepali
+माटोबाट पानी सोस्ने बिरुवाको भाग कुन हो?|जरा|Root
+नेपालमा दमकलको आपतकालीन नम्बर कति हो?|१०१|101
+चकलेट बनाउन प्रयोग हुने मुख्य सामग्री के हो?|कोको|Cocoa`.split("\n").map(l=>l.split("|"));
+const PER_ROUND=10; // change to QUIZ.length to ask every question
+let round=[];
 const $ = id => document.getElementById(id);
 let qi = 0, score = 0, speaking = null, ne = false;
 const isNepali = t => /[\u0900-\u097F]/.test(t);
@@ -234,15 +307,20 @@ function add(text,me){
   $("chat").append(d);d.scrollIntoView({block:"nearest"});return d;
 }
 function ask(){
-  if(qi>=QUIZ.length){add(ne?`क्विज सकियो। तपाईंको अंक: ${toNepali(QUIZ.length)} मा ${toNepali(score)}।`:`Quiz finished. You scored ${score} out of ${QUIZ.length}.`);qi=score=0;return}
-  const [en,np,enOptions,neOptions,right]=QUIZ[qi], options=ne?neOptions:enOptions;
-  const d=add(ne?`प्रश्न ${toNepali(qi+1)}: ${np}\nविकल्प: ${options.join(", ")}`:`Question ${qi+1}: ${en}\nOptions: ${options.join(", ")}.`);
-  options.forEach((o,i)=>{
-    const b=document.createElement("button");b.type="button";b.textContent=o;b.className="opt";
-    b.onclick=()=>{d.querySelectorAll(".opt").forEach(x=>x.disabled=true);add(o,true);
-      if(i===right)score++;
-      add(ne?`${i===right?"सही!":"मिलेन। सही उत्तर: "+options[right]+"।"}`:`${i===right?"Correct!":"Not quite. The answer is "+options[right]+"."}`);qi++;ask()};
-    d.lastChild.append(b);
+  if(qi===0){ // new shuffled round
+    document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    round=[...QUIZ];for(let i=round.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[round[i],round[j]]=[round[j],round[i]]}
+    round=round.slice(0,PER_ROUND);
+  }
+  if(qi>=round.length){add(ne?`क्विज सकियो। तपाईंको अंक: ${toNepali(round.length)} मा ${toNepali(score)}।`:`Quiz finished. You scored ${score} out of ${round.length}.`);qi=score=0;return}
+  const [q,np,en]=round[qi];
+  const option=(box,label,run)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className="opt";b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>x.disabled=true);run()};box.lastChild.append(b)};
+  const d=add(ne?`प्रश्न ${toNepali(qi+1)}: ${q}`:`Question ${qi+1}: ${q}`);
+  option(d,ne?"उत्तर हेर्नुहोस्":"Show answer",()=>{
+    const a=add(np===en?np:`${np}\n(${en})`);
+    const next=ok=>{if(ok)score++;qi++;ask()};
+    option(a,ne?"मलाई आयो ✓":"I got it ✓",()=>next(true));
+    option(a,ne?"आएन ✗":"I missed it ✗",()=>next(false));
   });
 }
 function send(text){
